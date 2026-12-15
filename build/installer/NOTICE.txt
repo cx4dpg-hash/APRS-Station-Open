@@ -1,0 +1,24 @@
+APRS Station 2.0 - componentes y licencias
+
+APRS Station 2.0 (aplicacion, motor, biblioteca Runtime, puente ASIO): codigo propio del proyecto.
+  El puente ASIO deriva del puente asio8-bridge del mismo proyecto.
+
+Componentes de terceros incluidos (textos en la carpeta licenses):
+- .NET 10 (host, Microsoft.NETCore.App, Microsoft.WindowsDesktop.App): MIT, Microsoft / .NET Foundation. Se incluye en la subcarpeta runtime para no exigir .NET instalado.
+  licenses\LICENSE-dotnet.txt, licenses\ThirdPartyNotices-dotnet.txt
+- NAudio.Asio y NAudio.Core 2.2.1 (solo AsioDriver): MIT, Mark Heath. licenses\LICENSE-NAudio.txt
+- Dire Wolf 1.8.1 (direwolf.exe, gen_packets.exe y archivos de datos), carpeta direwolf: GNU GPL v2, John Langner WB2OSZ.
+  licenses\LICENSE-DireWolf.txt. Codigo fuente correspondiente incluido: direwolf\direwolf-1.8.1-src.tar.gz (https://github.com/wb2osz/direwolf, etiqueta 1.8.1).
+  Se ejecuta como programa independiente (proceso aparte); el codigo propio de APRS Station no se enlaza con el de Dire Wolf.
+
+- Modelos 3D del visor (viewer3d\models): de terceros con licencia CC BY 4.0 (autores y enlaces en viewer3d\models\LICENCIAS.md) y un avatar de Microsoft Rocketbox (MIT).
+
+- Simbolos APRS (hojas PNG de 64 px): parte del aprs.fi high-resolution symbol set, Heikki Hannikainen OH7LZB, https://github.com/hessu/aprs-symbols (commit f2286a9), solo los simbolos con licencia
+  declarada (CC BY-SA 2.0, dominio publico u otra Creative Commons); el resto son dibujos propios de APRS Station. Detalle: licenses\aprs-symbols.
+- CesiumJS 1.146.0 (mapa y visor 3D): Apache 2.0, con componentes de terceros. licenses\LICENSE-CesiumJS.md
+- Microsoft Edge WebView2 SDK 1.0.3240.44: licencia de Microsoft. licenses\LICENSE-WebView2.txt y NOTICE-WebView2.txt
+- PureHDF 2.2.0: MIT, Apollo3zehn. licenses\LICENSE-PureHDF.md
+- Identificadores de equipos (Mic-E y tocalls.yaml): aprs-deviceid, OH7LZB y colaboradores, CC BY-SA 2.0, https://github.com/aprsorg/aprs-deviceid
+
+Datos del usuario: %LOCALAPPDATA%\AprsStation1 (perfiles, passcode protegido con DPAPI, base SQLite). No se guardan en la carpeta de instalacion
+y la desinstalacion no los borra. No se instala ningun servicio ni inicio automatico.

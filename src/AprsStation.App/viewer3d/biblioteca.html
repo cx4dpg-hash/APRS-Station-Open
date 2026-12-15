@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Biblioteca de modelos · APRS Station</title>
+<link rel="stylesheet" href="cesium/Widgets/widgets.css"><script>window.CESIUM_BASE_URL = "cesium/";</script><script src="cesium/Cesium.js"></script>
+<style>html,body{margin:0;height:100%;background:#1c1c1e;color:#e6e6e8;font:13px "Segoe UI",system-ui,sans-serif;overflow:hidden}#c{position:absolute;inset:0}#t{position:absolute;left:12px;top:10px;padding:5px 10px;background:rgba(30,30,32,.9);border:1px solid #3e3e42;border-radius:6px;z-index:3}</style></head>
+<body><div id="c"></div><div id="t">Biblioteca de modelos 3D (ilustrativos · créditos en models/LICENCIAS.md) · el tamaño en pantalla se ajusta dinámicamente en el visor</div>
+<script type="module">
+import { TYPES } from "./models.js";
+const Cesium = window.Cesium, q = new URLSearchParams(location.search), mode = q.get("modo") || "lista";
+const w = new Cesium.CesiumWidget("c", { baseLayer: false, skyBox: false, skyAtmosphere: false, requestRenderMode: false, contextOptions: { webgl: { alpha: false } } });
+const scene = w.scene, camera = w.camera; scene.globe.show = false; scene.backgroundColor = Cesium.Color.fromCssColorString("#2a2d33"); 
+const origin = Cesium.Cartesian3.fromDegrees(-56, -34, 0), enu = Cesium.Transforms.eastNorthUpToFixedFrame(origin); scene.light = new Cesium.DirectionalLight({ direction: Cesium.Cartesian3.normalize(Cesium.Matrix4.multiplyByPointAsVector(enu, new Cesium.Cartesian3(-0.45, 0.55, -0.7), new Cesium.Cartesian3()), new Cesium.Cartesian3()) });   // luz fija respecto del suelo local (este-norte-arriba), no del globo
+const labels = scene.primitives.add(new Cesium.LabelCollection());
+const only = q.get("t"), types = only ? [only] : Object.keys(TYPES), cols = only ? 1 : 4, DX = 9.5, DY = 8.6, FOOT = 6.4, hero = !!only; let ready = 0, total = 0;
+async function add(k, i) {
+  const col = i % cols, row = Math.floor(i / cols), sc = hero ? 1 : FOOT / TYPES[k].nominalH, lift = (TYPES[k].group === "Aéreos" ? 0 : 0), pos = new Cesium.Cartesian3(col * DX, -row * DY, 0.1), m = Cesium.Matrix4.multiplyByTranslation(enu, pos, new Cesium.Matrix4());
+  const hz = TYPES[k].nominalH * sc, big = k === "balloon" ? 0.0 : 0.0;
+  const mm = Cesium.Matrix4.clone(m); Cesium.Matrix4.multiplyByUniformScale(mm, k === "balloon" ? sc * TYPES[k].nominalH * 0.5 : sc, mm);   // el globo se arma por piezas en el visor: aqui se muestra su envoltura (modelo de lado unidad)
+  // plataforma de presentacion (disco oscuro con aro)
+  const pr = hero ? Math.max(TYPES[k].nominalH * 0.45, 2.2) : FOOT * 0.62; const pm = Cesium.Matrix4.clone(m); Cesium.Matrix4.multiplyByUniformScale(pm, pr, pm);
+  const ped = await Cesium.Model.fromGltfAsync({ url: "models/pedestal.glb", upAxis: Cesium.Axis.Z, forwardAxis: Cesium.Axis.X, modelMatrix: pm }); scene.primitives.add(ped);
+  const model = await Cesium.Model.fromGltfAsync({ url: "models/" + (k === "balloon" ? "bl_envelope" : k) + ".glb", ...(k === "neutral" ? { upAxis: Cesium.Axis.Z, forwardAxis: Cesium.Axis.X } : {}), modelMatrix: mm }); scene.primitives.add(model); ready++;
+  if (!hero) labels.add({ text: TYPES[k].label, position: Cesium.Matrix4.multiplyByPoint(enu, new Cesium.Cartesian3(pos.x, pos.y - FOOT * 0.7, 0), new Cesium.Cartesian3()), font: "600 14px 'Segoe UI'", fillColor: Cesium.Color.WHITE, style: Cesium.LabelStyle.FILL, showBackground: true, backgroundColor: Cesium.Color.fromCssColorString("#1c1c1e").withAlpha(0.8), verticalOrigin: Cesium.VerticalOrigin.TOP, horizontalOrigin: Cesium.HorizontalOrigin.CENTER, disableDepthTestDistance: Infinity });
+}
+total = types.length; types.forEach((k, i) => add(k, i));
+const rows = Math.ceil(types.length / cols), cx = (Math.min(cols, types.length) - 1) * DX / 2, cy = -(rows - 1) * DY / 2; const hh = hero ? TYPES[only].nominalH * (only === "balloon" ? 0.48 : 0.3) : 0.5; const target = Cesium.Matrix4.multiplyByPoint(enu, new Cesium.Cartesian3(cx, cy, hh), new Cesium.Cartesian3());
+const heading = Cesium.Math.toRadians(Number(q.get("h") || (hero ? 35 : 0))), pitch = Cesium.Math.toRadians(Number(q.get("p") || (hero ? -18 : -37)));
+camera.lookAt(target, new Cesium.HeadingPitchRange(heading, pitch, hero ? Math.max(TYPES[only].nominalH * (only === "balloon" ? 2.3 : 2.1), 4.5) : Number(q.get("r") || 56))); window.libReady = () => ready === total; try { window.chrome && window.chrome.webview && window.chrome.webview.postMessage({ type: "ready" }); } catch (e) { /* sin anfitrion */ }
+
+// gancho de revision visual (solo con ?save=nombre y un servidor local que acepte POST /save): guarda el lienzo a resolucion completa cuando los modelos estan listos
+const saveName = q.get("save"); if (saveName) { const tm = setInterval(() => { if (window.libReady()) { clearInterval(tm); setTimeout(() => { scene.render(); w.canvas.toBlob((b) => fetch("/save?name=" + encodeURIComponent(saveName), { method: "POST", body: b }).then(() => { document.title = "guardado"; }), "image/png"); }, 2500); } }, 300); }
+</script></body></html>

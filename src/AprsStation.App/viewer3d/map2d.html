@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa · APRS Station</title>
+<link rel="icon" href="data:,">
+<!-- CesiumJS 1.146.0 distribuido con la aplicacion (viewer3d/cesium): el mismo motor del Visor 3D, en modo SCENE2D. -->
+<link rel="stylesheet" href="cesium/Widgets/widgets.css">
+<script>window.CESIUM_BASE_URL = "cesium/";</script>
+<script src="cesium/Cesium.js"></script>
+<link rel="stylesheet" href="map2d.css">
+</head>
+<body>
+<div id="map"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="status" hidden></div>
+<nav id="rail" aria-label="Herramientas del mapa"></nav>
+<div id="btnTip" hidden></div>
+<div id="legend" hidden></div>
+<div id="tip" hidden></div>
+<div id="fan" hidden></div>
+<div id="chip" hidden></div>
+<div id="scale" hidden><span id="scaleText"></span><i id="scaleBar"></i></div>
+<div id="attr"><span id="attrText"></span></div>
+<script type="module" src="map2d.js"></script>
+</body>
+</html>

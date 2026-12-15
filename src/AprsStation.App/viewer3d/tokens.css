@@ -1,0 +1,9 @@
+:root {
+  /* Sistema visual comun de APRS Station (Visor 3D y Mapa): grafito y grises neutros, sin dominante azul; el color solo señala estados y categorias. */
+  --bg:#1c1c1e; --panel:rgba(30,30,32,.90); --panel2:rgba(44,44,47,.92); --line:#3e3e42; --text:#e6e6e8; --muted:#a0a0a6;
+  --accent:#d4d4d8;            /* seleccion y foco: gris claro (no azul) */
+  --ok:#58d68d; --warn:#e5a13a; --bad:#e5484d; --rx:#2ec4b6; --tx:#f08a24; --prior:#8a96a6; --track:#c084fc; --saved:#f2c94c;
+  --real:#c084fc; --interp:#ffb000; --gap:#8a8a92; --digi:#ffb454; --ig:#5ec8e8; --inet:#9a9aa3;
+}
+* { scrollbar-width: thin; scrollbar-color: #4a4a50 transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #4a4a50; border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; } ::-webkit-scrollbar-thumb:hover { background: #6a6a72; } ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }

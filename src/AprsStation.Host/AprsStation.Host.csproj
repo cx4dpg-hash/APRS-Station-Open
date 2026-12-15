@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(AprsTargetFramework)</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>AprsStation.Host</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AprsStation.Runtime\AprsStation.Runtime.csproj" />
+    <!-- Puente ASIO propio: se compila antes y se copia junto al host (bridge/), sin referenciar su ensamblado. -->
+    <ProjectReference Include="..\AprsStation.Bridge\AprsStation.Bridge.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+  <Target Name="CopyBridge" AfterTargets="Build">
+    <ItemGroup><BridgeFiles Include="..\AprsStation.Bridge\bin\$(Configuration)\$(TargetFramework)\**\*" /></ItemGroup>
+    <Copy SourceFiles="@(BridgeFiles)" DestinationFolder="$(OutDir)bridge\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

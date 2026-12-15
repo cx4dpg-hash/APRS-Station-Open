@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor 3D · APRS Station</title>
+<link rel="icon" href="data:,">
+<!-- CesiumJS 1.146.0 distribuido con la aplicacion (viewer3d/cesium): el visor no depende de ningun CDN para iniciar. -->
+<link rel="stylesheet" href="cesium/Widgets/widgets.css">
+<script>window.CESIUM_BASE_URL = "cesium/";</script>
+<script src="cesium/Cesium.js"></script>
+<link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+<div id="cesiumContainer"></div>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="empty" hidden>
+  <div class="emptyBox"><b>Sin recorrido abierto</b><span id="emptyText">Elija un recorrido guardado o seleccione una estación en el mapa.</span><button id="emptyPick" class="btn">Elegir recorrido…</button></div>
+</div>
+
+<nav id="rail" aria-label="Herramientas del visor 3D">
+  <button id="bTracks" class="tool" title="Recorridos: guardados y estación seleccionada" aria-label="Recorridos"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button>
+  <button id="bCam" class="tool" title="Cámara: seguimiento (tres cuartos, posterior, lateral, orbital), general, cenital, oblicua y libre" aria-label="Cámara"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></button>
+  <button id="bFit" class="tool" title="Ajustar la vista a todo el recorrido" aria-label="Ver todo el recorrido"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  <button id="bCenter" class="tool" title="Centrar en la observación seleccionada; sin selección, restablecer la perspectiva (doble clic o R)" aria-label="Centrar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/></svg></button>
+  <button id="bNorth" class="tool" title="Orientación: la aguja señala el norte. Clic: norte arriba" aria-label="Norte"><svg id="northDial" viewBox="0 0 24 24"><path d="M12 3l4.2 9h-8.4z" fill="#ff7b72" stroke="#ff7b72"/><path d="M12 21v-9"/></svg></button>
+  <button id="bPanels" class="tool on" title="Mostrar u ocultar los paneles de información, telemetría y recepciones" aria-label="Paneles"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="6" height="6" rx="1.5"/><rect x="14" y="13" width="6" height="6" rx="1.5"/></svg></button>
+  <button id="bLayers" class="tool" title="Capas y ajustes de visualización" aria-label="Capas y ajustes"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></svg></button>
+  <button id="bBack" class="tool" title="Volver al mapa 2D conservando la estación y el recorrido" aria-label="Volver al mapa"><svg viewBox="0 0 24 24"><path d="M9 4L3 7v13l6-3 6 3 6-3V4l-6 3z"/></svg></button>
+  <button id="bFull" class="tool" title="Pantalla completa (F11)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M5 5h5M5 5v5M19 5h-5M19 5v5M5 19h5M5 19v-5M19 19h-5M19 19v-5"/></svg></button>
+</nav>
+
+<section id="info" class="panel" aria-label="Estación y observación">
+  <header><span id="infoTitle">Sin estación</span><button id="infoClose" class="x" title="Cerrar el panel" aria-label="Cerrar">×</button></header>
+  <div id="infoKind" class="sub"></div>
+  <table id="infoTable"></table>
+  <div id="infoActions"><button id="infoGo" class="btn" hidden>Ir a este instante</button><button id="infoReg" class="btn" title="Abrir esta observación en el Registro">Ver en Registro</button><button id="infoEv" class="btn" aria-expanded="false">Evidencia ▾</button></div>
+  <pre id="infoEvText" hidden></pre>
+  <div id="infoCounts" class="sub"></div>
+</section>
+
+<div id="rightCol">
+<section id="telemetry" class="panel" aria-label="Telemetría">
+  <header><span>Telemetría</span><button id="telToggle" class="x" title="Plegar o desplegar" aria-label="Plegar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></header>
+  <div id="telBody"></div>
+</section>
+
+<section id="receptions" class="panel" aria-label="Recepciones">
+  <header><span><span id="rxTitle">Recepciones</span> <span id="rxHelp" class="hlp" title="">ⓘ</span></span><button id="rxToggle" class="x" title="Plegar o desplegar" aria-label="Plegar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></header>
+  <div id="rxBody"></div>
+</section>
+
+</div>
+
+<section id="menuTracks" class="menu" hidden aria-label="Recorridos"></section>
+<section id="menuCam" class="menu" hidden aria-label="Cámara"></section>
+<section id="menuLayers" class="menu" hidden aria-label="Capas y ajustes"></section>
+
+<div id="legend" hidden></div>
+<div id="badge">Mapa básico · sin relieve</div>
+<div id="cloudBadge" hidden></div>
+<div id="toast" hidden></div>
+
+<section id="charts" class="panel" hidden aria-label="Gráficos de telemetría">
+  <header><div id="chartChips"></div><button id="chartsClose" class="x" title="Plegar los gráficos" aria-label="Plegar"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></header>
+  <div id="chartsHost"></div>
+</section>
+
+<footer id="timeline" aria-label="Línea temporal y reproducción">
+  <button id="tReset" class="tb" title="Reiniciar (al inicio)" aria-label="Reiniciar"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button>
+  <button id="tPrev" class="tb" title="Observación anterior (←)" aria-label="Observación anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-8 7 8 7"/></svg></button>
+  <button id="tPlay" class="tb big" title="Reproducir / pausar (espacio)" aria-label="Reproducir"><svg id="icPlay" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><svg id="icPause" viewBox="0 0 24 24" hidden><path d="M8 5v14M16 5v14"/></svg></button>
+  <button id="tNext" class="tb" title="Observación siguiente (→)" aria-label="Observación siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l8 7-8 7"/></svg></button>
+  <div id="tClock"><b id="tNow">—</b><span id="tElapsed"></span></div>
+  <canvas id="tCanvas" aria-label="Línea temporal"></canvas>
+  <div id="tTotal"></div>
+  <select id="speed" title="Velocidad de reproducción" aria-label="Velocidad"></select>
+  <button id="tCharts" class="tb txt" aria-pressed="false" title="Gráficos de telemetría sincronizados">Gráficos</button>
+</footer>
+<div id="tTip" hidden></div>
+
+<div id="status" hidden></div>
+<script type="module" src="viewer.js"></script>
+</body>
+</html>

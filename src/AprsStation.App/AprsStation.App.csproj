@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- APRS Station 1.0: aplicacion grafica (WinForms, sin paquetes NuGet). Contiene el motor RX (AprsStation.Runtime) en su propio proceso; no comparte datos ni procesos con produccion. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(AprsTargetFramework)</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>AprsStation</AssemblyName>
+    <AssemblyTitle>APRS Station 2.0</AssemblyTitle>
+    <RootNamespace>AprsStation.App</RootNamespace>
+    <ApplicationIcon>..\..\assets\aprs-station.ico</ApplicationIcon>
+    <!-- Controles portados de la version 0.2.2 (escritos sin anotaciones de nulabilidad). -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AprsStation.Core.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AprsStation.Runtime\AprsStation.Runtime.csproj" />
+    <!-- Pantalla de audio ya desarrollada (dispositivos, canales, deteccion ASIO bajo confirmacion). -->
+    <ProjectReference Include="..\AprsStation.AudioSetup\AprsStation.AudioSetup.csproj" />
+    <!-- Puente ASIO propio: se compila antes y se copia junto a la aplicacion (bridge/). -->
+    <ProjectReference Include="..\AprsStation.Bridge\AprsStation.Bridge.csproj" ReferenceOutputAssembly="false" />
+    <EmbeddedResource Include="..\..\assets\aprs-station.ico" LogicalName="app.ico" />
+    <EmbeddedResource Include="..\..\docs\Manual.html" LogicalName="manual.html" />
+    <EmbeddedResource Include="..\..\assets\aprs-symbols\aprs-symbols-64-0.png" LogicalName="sym0.png" />
+    <EmbeddedResource Include="..\..\assets\aprs-symbols\aprs-symbols-64-1.png" LogicalName="sym1.png" />
+    <EmbeddedResource Include="..\..\assets\aprs-symbols\aprs-symbols-64-2.png" LogicalName="sym2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Visor 3D integrado: WebView2 (binarios firmados por Microsoft, copiados en lib\webview2; ver su README) y la pagina del visor (CesiumJS desde CDN + modulos de PICHON-IV-3D). -->
+    <Reference Include="Microsoft.Web.WebView2.Core"><HintPath>..\..\lib\webview2\Microsoft.Web.WebView2.Core.dll</HintPath><Private>true</Private></Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms"><HintPath>..\..\lib\webview2\Microsoft.Web.WebView2.WinForms.dll</HintPath><Private>true</Private></Reference>
+    <Content Include="..\..\lib\webview2\WebView2Loader.dll" Link="WebView2Loader.dll"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+    <Content Include="viewer3d\**\*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+  </ItemGroup>
+  <Target Name="CopyBridge" AfterTargets="Build">
+    <ItemGroup><BridgeFiles Include="..\AprsStation.Bridge\bin\$(Configuration)\$(TargetFramework)\**\*" /></ItemGroup>
+    <Copy SourceFiles="@(BridgeFiles)" DestinationFolder="$(OutDir)bridge\%(RecursiveDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

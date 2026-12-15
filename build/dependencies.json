@@ -1,0 +1,86 @@
+{
+  "sdk": {
+    "version": "10.0.403",
+    "runtime": "10.0.14",
+    "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.403/dotnet-sdk-10.0.403-win-x64.zip",
+    "sha512": "7a114c318fa7f1d9822991b534b2814d0e78386ceda816b371f5141acefe741d87ccb606ede06cadac8f9ac5070e32b708a67bbd1619ff5e5a7858a27874ef48",
+    "metadata": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json"
+  },
+  "files": [
+    {
+      "path": "lib/naudio/LICENSE-NAudio.txt",
+      "sha256": "4079c1ae19f7be141e91a004c8533a8db1eae60fd0da2458a34edc2093c9ddef",
+      "bytes": 1155
+    },
+    {
+      "path": "lib/naudio/NAudio.Asio.dll",
+      "sha256": "ca03780217139b37f7f5b6921d59defb8d24988315b16b167a77fa88caa7d00f",
+      "bytes": 34304
+    },
+    {
+      "path": "lib/naudio/NAudio.Core.dll",
+      "sha256": "fcf493fc47a2f478a65303886b975fbdbf714cbb1f2d79f7fce97e4bb16b01a8",
+      "bytes": 187904
+    },
+    {
+      "path": "vendor/direwolf/atest.exe",
+      "sha256": "fcfbcd7afcece8c368b2739d85c8bc9268363f1368458b26f81857f1dd49cf4e",
+      "bytes": 392192
+    },
+    {
+      "path": "vendor/direwolf/direwolf.exe",
+      "sha256": "c1a4d11b116beb870b9cf4bd45a23e18930b1b9485d1fab1eba20cab58893301",
+      "bytes": 821248
+    },
+    {
+      "path": "vendor/direwolf/gen_packets.exe",
+      "sha256": "743059cb22f5aa3c7142f1406aff99a09532be7c8afb48f027adfca7b5252119",
+      "bytes": 147456
+    },
+    {
+      "path": "vendor/direwolf/LICENSE-DireWolf.txt",
+      "sha256": "c1dd2970ee89f6e55b1b6513129abd703cd7f58175cd61720414061b20279bff",
+      "bytes": 15221
+    },
+    {
+      "path": "vendor/direwolf/README.txt",
+      "sha256": "be68d0f02a646bd7f7219b76582a49345e1cd533f327020800c143674c5c793f",
+      "bytes": 1036
+    },
+    {
+      "path": "vendor/direwolf/symbols-new.txt",
+      "sha256": "de21e503a941633d36ce872180e23a470ac99e3489a1d8dc0bf4a9ad8dbd32ed",
+      "bytes": 19390
+    },
+    {
+      "path": "vendor/direwolf/symbolsX.txt",
+      "sha256": "9de3284909ad2d2ec68c685bf609015cf62c2aaf6f5077c8ba123636f711ff8b",
+      "bytes": 21250
+    },
+    {
+      "path": "vendor/direwolf/tocalls.yaml",
+      "sha256": "9aafd8d9ce49eec903c76ed7929aae5e9226d1cc4b4786e54f7812e1c08c09f2",
+      "bytes": 34534
+    },
+    {
+      "path": "vendor/direwolf/direwolf-1.8.1-src.tar.gz",
+      "sha256": "89d5f7992ae1e74d8cf26ec6479dde74d1f480bde950043756e875a689d065d7",
+      "bytes": 20000479
+    },
+    {
+      "path": "lib/webview2/Microsoft.Web.WebView2.Core.dll",
+      "sha256": "7c269af2b6ff690bcb65d7812db82843112b9bc0dcdf5b304e99255996a8c1b4",
+      "bytes": 632432
+    },
+    {
+      "path": "lib/webview2/Microsoft.Web.WebView2.WinForms.dll",
+      "sha256": "4f5d619636a3121bf5f35cc5d1111196be62ae2ef568318cd07b9c02c3f7a3b9",
+      "bytes": 38992
+    },
+    {
+      "path": "lib/webview2/WebView2Loader.dll",
+      "sha256": "1f278b330448cefccfbc2691fae525b9dfd47e4768f1286857e45ea0df07ff3f",
+      "bytes": 159320
+    }
+  ]
+}

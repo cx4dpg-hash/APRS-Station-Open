@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cs text eol=lf
+*.cmd text eol=crlf
+*.exe -text
+*.dll -text
+*.ico -text
+# Vendored dependencies keep exact bytes, including license/data files.
+lib/naudio/* -text
+vendor/direwolf/* -text

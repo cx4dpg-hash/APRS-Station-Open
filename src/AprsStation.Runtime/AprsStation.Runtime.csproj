@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(AprsTargetFramework)</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>AprsStation.Runtime</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AprsStation.Core.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AprsStation.Core\AprsStation.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>APRS Station 2.0 — Manual</title>
+<style>
+body{background:#1d1f22;color:#d7dbe0;font:15px/1.55 "Segoe UI",sans-serif;max-width:860px;margin:0 auto;padding:24px 20px 60px}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;border-bottom:1px solid #454a51;padding-bottom:4px;margin-top:34px;color:#3b8eea}h3{font-size:15px;margin:18px 0 4px}
+code,kbd{background:#272a2e;border:1px solid #454a51;padding:1px 5px;border-radius:3px;font:13px Consolas,monospace}
+table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #454a51;padding:4px 10px;text-align:left}th{background:#31353a}
+.note{background:#272a2e;border-left:3px solid #e5a20a;padding:8px 12px;margin:10px 0}nav a{color:#3b8eea;margin-right:12px}
+</style></head><body>
+<h1>APRS Station 2.0 — Manual de usuario</h1>
+<p>Estación APRS para Windows: recibe por radio (Dire Wolf), la publica en APRS-IS como iGate, la muestra en un mapa y, si lo habilitás, transmite por RF.</p>
+<nav><a href="#req">Requisitos</a><a href="#inst">Instalación</a><a href="#inicio">Primer inicio</a><a href="#cfg">Configuración</a><a href="#perfiles">Perfiles</a><a href="#op">Operación básica</a><a href="#mapa">Mapa</a><a href="#registro">Registro</a><a href="#msg">Mensajes</a><a href="#libro">Libro y QRZ</a><a href="#tx">Transmisión</a><a href="#digi">Digipeater</a><a href="#psk">PSK Reporter</a><a href="#visor">Visor 3D</a><a href="#meteo">Meteorología</a><a href="#datos">Datos y respaldos</a><a href="#act">Actualizaciones</a><a href="#diag">Diagnósticos</a><a href="#problemas">Problemas frecuentes</a><a href="#ayuda">Ayuda y límites</a></nav>
+
+<h2 id="req">Requisitos</h2>
+<ul>
+<li>Windows 10 u 11 de 64 bits. No hace falta instalar .NET ni Dire Wolf: vienen incluidos.</li>
+<li>Para el mapa y el Visor 3D, <b>Microsoft Edge WebView2 Runtime</b> (parte de Windows 11 y de Microsoft Edge).</li>
+<li>Para recibir por radio: un receptor y una interfaz de audio (ASIO, WinMM o WASAPI) o un TNC KISS.</li>
+<li>Para APRS-IS: indicativo y passcode. Para transmitir: <b>licencia de radioaficionado vigente</b>, salida de audio y PTT.</li>
+<li>Opcionales: Internet para mapas y actualizaciones, credencial propia de Cesium Ion (satélite y relieve), clave de QRZ Logbook, GPS NMEA.</li>
+</ul>
+
+<h2 id="inst">1. Instalación</h2>
+<ul>
+<li>Ejecutá <code>AprsStation-2.0-Setup.exe</code>. Se instala para el usuario actual en <code>%LOCALAPPDATA%\Programs\APRS Station 1.0</code> (la carpeta conserva su nombre interno anterior para no romper actualizaciones; sin permisos de administrador). No tiene firma de editor: Windows SmartScreen puede advertir. No instala una versión anterior sobre una más nueva; antes de reemplazar pide confirmación y guarda una copia de la instalación previa.</li>
+<li>Tus datos viven aparte, en <code>%LOCALAPPDATA%\AprsStation1</code>: <code>config\</code> (perfiles y preferencias), <code>secrets\</code> (credenciales cifradas con Windows), <code>data\</code> (historial, recorridos guardados y libro de guardia) y <code>logs\</code>. <b>Instalar, actualizar o desinstalar no los borra.</b></li>
+</ul>
+
+<h2 id="inicio">Primer inicio</h2>
+<ol>
+<li>Abrí <b>Configuración</b> (engranaje) y creá el primer perfil.</li>
+<li>En <b>Estación</b>: indicativo (3 a 6 caracteres) y SSID, función, símbolo y ubicación fija o por GPS.</li>
+<li>En <b>Radio y audio</b>: fuente de recepción, dispositivo y canal.</li>
+<li>En <b>APRS-IS</b> (si vas a conectarte): activalo y guardá el passcode.</li>
+<li><b>Guardar</b>, y luego <b>Iniciar</b> desde el estado de la barra superior. La transmisión queda apagada hasta que la enciendas.</li>
+</ol>
+
+<h2 id="cfg">Configuración</h2>
+<p>Una sola pantalla; cada ajuste está en un solo lugar. Las cuatro primeras categorías forman el perfil y se guardan juntas; los avisos aparecen junto a cada campo.</p>
+<table>
+<tr><th>Categoría</th><th>Contenido</th></tr>
+<tr><td>Estación</td><td>Perfiles, indicativo, función, símbolo APRS, ubicación</td></tr>
+<tr><td>Radio y audio</td><td>Fuente de recepción (ASIO, WinMM, WASAPI, TNC KISS), canal, niveles, PTT y su prueba</td></tr>
+<tr><td>APRS-IS</td><td>Conexión, passcode, filtro y reenvíos</td></tr>
+<tr><td>Transmisión</td><td>Balizas de radio e Internet, límites y digipeater</td></tr>
+<tr><td>Comunicaciones</td><td>Clave de QRZ</td></tr>
+<tr><td>Cartografía y 3D</td><td>Credencial de Cesium Ion, relieve y mapa base</td></tr>
+<tr><td>Datos y respaldos</td><td>Retención del historial, regiones de interés, respaldos</td></tr>
+<tr><td>Aplicación</td><td>Inicio con Windows, inicio del motor, cierre a la bandeja, manual, acerca de, sugerencias</td></tr>
+<tr><td>Actualizaciones</td><td>Versión instalada, novedades y actualización</td></tr>
+<tr><td>Diagnóstico</td><td>Estado de cada servicio y exportación</td></tr>
+</table>
+<p>Con el motor en marcha el perfil solo se consulta; se aplican en vivo las balizas (estado e intervalo), el reenvío de Internet a radio, el digipeater y el silencio previo. El resto exige detenerlo.</p>
+
+<h2 id="perfiles">Perfiles de estación</h2>
+<ul>
+<li>Cada perfil es una configuración completa. Con el motor detenido podés crear, duplicar y eliminar perfiles (el archivo eliminado se conserva aparte).</li>
+<li>El identificador del perfil no se puede cambiar después de crearlo.</li>
+<li>Función: monitor, iGate de solo recepción, iGate, digipeater, tracker o estación bidireccional.</li>
+</ul>
+
+<h2 id="op">2. Operación básica</h2>
+<ul>
+<li><b>Barra superior</b>: nombre, los cuatro espacios —<b>Mapa</b>, <b>Registro</b>, <b>Comunicaciones</b> y <b>Visor 3D</b> (Ctrl+1 a Ctrl+4)—, el indicador <b>TX</b> (siempre visible), el <b>estado operativo</b> (un clic abre Iniciar/Detener, perfil, niveles y estado de cada servicio), la hora, las <b>alertas</b> y el engranaje de <b>Configuración</b>. F11: pantalla completa.</li>
+<li><b>Bandeja</b>: al cerrar la ventana la aplicación sigue funcionando. <b>«Salir (detiene el motor)»</b> en el menú de la bandeja detiene la estación.</li>
+<li><b>Inicio con Windows</b> (Configuración › Aplicación): arranca minimizada en la bandeja con el motor en marcha.</li>
+</ul>
+
+<h2 id="mapa">3. Mapa</h2>
+<ul>
+<li><b>Herramientas</b> flotantes: buscar indicativo, capas, filtros, centrar en mi estación, zoom, ajustar vista, medir distancias, recorridos guardados y más (lista de estaciones, pantalla completa).</li>
+<li><b>Capas</b> (franja inferior): <b>RX RF</b>, <b>TX RF</b>, <b>APRS-IS</b> y <b>Leyenda</b>. De fábrica se ven las estaciones de APRS-IS; activá las de radio y transmisión cuando las quieras. En RX RF podés ver <b>solo lo que escuché</b> (tramo final) o la <b>ruta completa</b>. En <b>Capas › Transmisión propia</b> (con TX RF encendida) elegís <b>Primer receptor confirmado</b> o <b>Ruta completa documentada</b>; si nadie informó recepciones posteriores, no se dibuja continuación, y eso no significa que nadie más la haya oído. El mapa base (satélite, con referencias, OpenStreetMap u oscuro) se elige en Capas y Configuración.</li>
+<li><b>Actividad RF sin posición</b>: si una estación fija se oye por radio con un mensaje que no trae su posición (por ejemplo, telemetría), el mapa la muestra con un anillo discontinuo: es su posición de <b>referencia</b> (de otros momentos, con fecha y fuente en su descripción), no la del paquete. Una estación que se mueve no se dibuja así. El enlace de recepción se anima desde el último digipeater conocido.</li>
+<li><b>Recorrido en el mapa</b>: la línea lleva un contorno oscuro para verse sobre cualquier mapa; su grosor se elige en <b>Capas › Grosor del recorrido</b>. Donde no hay datos no se dibuja línea y una línea discontinua es una interpolación entre observaciones muy separadas.</li>
+<li><b>Recorridos del período</b>: las estaciones que se desplazaron dentro del período elegido muestran solas su recorrido, en rectas violetas con un punto por cada posición recibida. No son enlaces de radio ni siguen las calles; la línea se corta si pasan más de 30 minutos sin posición y no se dibuja si el tramo no se aleja 250 m. Al seleccionar una estación se ve su recorrido completo (hasta 45 días). Solo usa lo que guarda tu historial: lo que otro servicio muestre y tu estación no recibió no aparece.</li>
+<li><b>Filtros</b>: oculta estaciones sin actividad reciente (60 minutos de fábrica). No borra nada. Ahí también se elige el <b>origen según la evidencia</b> (RF propia directa o por digipeater, RF externa conocida por APRS-IS, APRS-IS directo, desconocido) y la <b>cobertura observada</b>: récords de recepción y receptores de tu transmisión, apagados de fábrica. Se dibujan hasta 8 de cada clase, <b>por saltos documentados</b>: continuo el tramo que toca tu estación y discontinuos los tramos entre otras estaciones. La distancia del récord es entre sus extremos, no un enlace de radio entre ellos; si falta un salto o su posición, la ruta queda parcial y no se une.</li>
+<li><b>Ficha de estación</b>: aparece al seleccionar una estación, con sus datos, ruta, telemetría y acciones: Seguir, Mensaje, Registro, <b>Detalles</b>, recorrido y tramo, Abrir en 3D y Guardar sin vencimiento.</li>
+<li><b>Vista Estación</b>: <b>Detalles</b> (o el botón <b>Estación</b> en la ficha del Registro) resume lo que conserva el historial local de ese indicativo exacto, con su SSID: actividad por RF y APRS-IS, llegada directa o por digipeater, última posición, estado, telemetría y equipo, mensajes y QSO. Cada dato lleva fecha y fuente; un valor subrayado abre su observación original. Las cantidades no son la actividad total de la estación: solo lo conservado según la retención.</li>
+<li><b>Meteorología APRS</b>: en la vista Estación y en el detalle del paquete se ven temperatura, viento, humedad y presión informada. «Recibido» es cuándo llegó; «Hora declarada», la que escribe la estación. Cada lectura sale de un solo paquete y lo que no vino dice «no informado», que no es cero. «Red CWOP» aparece solo si la ruta lo declara y no indica calidad. La presión no declara a qué altura está referida. En posiciones sin comprimir el viento se interpreta en mph. No hay lluvia.</li>
+<li><b>Detalles</b> aparece enseguida y muestra «Cargando…» mientras lee el historial.</li>
+<li><b>Gráficos</b> (pestaña de Detalles, desde la RC38): una magnitud de esa estación en las últimas 24 horas o 7 días. Viento y ráfaga se ven juntos o por separado. Los huecos son datos que faltan; un punto hueco usa una definición recibida después. Al elegir un punto se ve su fecha y vía, y <b>Abrir observación</b> muestra el paquete.</li>
+<li><b>Recorridos guardados</b>: la ficha y el rótulo muestran el nombre completo. <b>Aislar este recorrido</b> oculta el resto de la actividad del mapa hasta pulsar <b>Mostrar toda la actividad</b>. La × cierra la ficha o la lista.</li>
+<li><b>Receptores de un recorrido guardado</b>: la ficha lista las estaciones que recibieron el paquete (digipeaters e iGates que su ruta documenta) con su posición, la fecha en que se registró y la distancia. «Histórica» es la posición de ese momento; «aproximada» y «referencia anterior/posterior» vienen de otro momento y se rotulan así. Si no hay ninguna posición conocida, no se dibuja enlace ni se calcula distancia. Esas posiciones se conservan con el guardado aunque el historial venza.</li>
+<li><b>Colores</b>: <b>turquesa</b>, paquete recibido por radio (origen → digipeaters usados → tu estación); <b>azul oscuro discontinuo</b>, saltos previos; <b>naranja</b>, tu transmisión: el halo indica que emitiste, no que alguien recibió; la línea <b>continua</b> va hasta el primer receptor confirmado (un digipeater cuya repetición oíste, o un iGate), la <b>discontinua</b> sigue hasta otros digipeaters y la de <b>raya y punto</b> termina en el iGate que la subió a Internet. No se dibujan receptores supuestos; <b>rosa</b>, un paquete que retransmitiste y otra estación recibió; <b>violeta</b>, recorrido seleccionado; <b>amarillo</b>, recorrido guardado.</li>
+<li>Solo se dibujan tramos comprobables («Ruta parcial» si falta alguno). <b>Que no haya línea no significa que nadie te recibió.</b></li>
+<li><b>Regiones de interés</b> (Datos y respaldos): suman zonas a lo que se recibe de APRS-IS desde que las activás.</li>
+</ul>
+
+<h2 id="registro">Registro</h2>
+<ul>
+<li><b>Detalles</b> (panel del Registro y botón de la ficha del mapa): <b>Detalle</b>, <b>Trama APRS</b> y <b>Eventos relacionados</b> de cada observación. En la ventana <b>Detalles</b>, la vista <b>Observaciones</b> recorre las recepciones de la estación con las flechas y respeta el filtro RF / APRS-IS del mapa (la vista Estación muestra siempre los dos medios por separado).</li>
+<li><b>Alto de la ficha</b>: el panel pide el alto que necesita la ficha elegida (según ancho, texto y escala de Windows) y se amplía solo si la siguiente es más larga; el separador se puede subir libremente, pero no baja de ese mínimo. La lista conserva siempre unas filas: solo si la ficha no cabe en el espacio disponible aparece desplazamiento.</li>
+<li><b>Recorrido</b>: «identificados» son digipeaters con indicativo; «por alias», saltos usados sin indicativo; «inferido», un indicio no confirmado.</li>
+<li><b>Nivel de audio</b>: el que informa Dire Wolf para ese paquete (con los tonos mark/space). No es intensidad de señal de radio: la estación no mide RSSI ni SNR.</li>
+<li><b>Mic-E</b>: el destino codifica parte de la posición. El equipo solo se nombra si su identificador es conocido.</li>
+<li><b>Telemetría</b>: la ficha muestra primero las mediciones, con la etiqueta y la unidad que publica la estación. Las abreviaturas no se interpretan: se indica que su significado está sin confirmar. Solo una palabra completa (por ejemplo «Voltage») se escribe en castellano, con la original entre paréntesis. Sin definiciones, los valores no tienen escala. Valores brutos, coeficientes, secuencia y bits están en <b>Detalle técnico de telemetría</b>, que se despliega con un clic.</li>
+<li><b>Estados</b>: «Emitida (local)», «Repetida (local)» y «Escrito en APRS-IS» indican lo hecho aquí, no que alguien lo haya recibido. La recepción externa se informa aparte y solo cuando hay evidencia: APRS-IS no devuelve acuse por paquete.</li>
+<li>El <b>Decodificador</b> consta desde la 2.0.0-rc23; en recepciones anteriores figura «no registrado».</li>
+<li>Tabla cronológica única: recepciones RF y APRS-IS, transmisiones, mensajes, reenvíos, retransmisiones y eventos.</li>
+<li>Vistas <b>Actividad propia</b> y <b>Todo</b>; períodos y filtros (evento, tipo, procedencia, estado, indicativo, destino, texto). Filtrar no cambia lo que se captura.</li>
+<li><b>En vivo</b>, <b>Histórico</b> y <b>Pausa</b> (la captura sigue). Detalle con la trama APRS y eventos relacionados; hora local o UTC; exportación CSV.</li>
+<li>Los descartes del digipeater se ven al marcar <b>Sistema</b>.</li>
+<li><b>Origen</b> (filtro): se decide solo por la ruta guardada. «RF externa» es lo que llegó por APRS-IS y la ruta atribuye a la recepción por radio de otro iGate; «APRS-IS directo», lo que declara haber nacido en Internet. Si la evidencia no alcanza queda <b>Origen desconocido</b>.</li>
+<li><b>Estadísticas</b>: resumen del período elegido y evolución por día, semana o mes sobre el historial conservado. Un paquete oído varias veces cuenta una vez. «Entregado a APRS-IS» es lo escrito en la conexión; las confirmaciones externas se cuentan aparte.</li>
+<li><b>Cobertura y récords</b>: distancias de recepción y de transmisión, directas y por digipeater, con fecha, las dos posiciones (con su calidad y procedencia) y la trama que lo respalda. * indica que alguna posición es una referencia y no la de ese momento; «revisar», una distancia inusual. Es cobertura <b>observada</b>, no teórica, y no incluye a quienes te hayan oído sin dejar evidencia. Los récords se conservan aunque venza el historial. Las columnas resumen calidad, fecha y fuente; al elegir una fila, el panel inferior muestra coordenadas, evidencia y trama completas, que se pueden seleccionar y copiar.</li>
+</ul>
+
+<h2 id="msg">4. Mensajes</h2>
+<ul>
+<li>En <b>Comunicaciones › Mensajes</b> están las conversaciones. Podés responder por APRS-IS (no requiere transmitir) o por radio (requiere la transmisión encendida; si no, se indica el motivo).</li>
+<li>Un mensaje se reintenta hasta 4 veces esperando el acuse (ACK). Texto de hasta 67 caracteres, sin tildes ni <code>| ~ {</code>.</li>
+<li><b>CQ</b>: llama a un grupo mediante el servicio externo CQSRVR (uno por grupo cada 30 minutos) y permite darte de baja. No se puede saber desde la aplicación si el servicio está operativo.</li>
+<li><b>Boletines</b>: mensajes generales sin acuse, de 1 a 5 envíos separados de 10 a 120 minutos. Cada envío requiere tu confirmación. En la misma pantalla se leen los CQ, boletines y avisos recibidos.</li>
+</ul>
+
+<h2 id="libro">Libro de guardia y QRZ</h2>
+<ul>
+<li>Registrá un QSO desde una conversación; revisá y completá los datos antes de guardar. Cada mensaje pertenece a un solo QSO.</li>
+<li><b>Guardar</b> no publica. <b>Exportar ADIF</b> genera un archivo con los QSO completos. Un intercambio de Internet, o mixto sin recepción y transmisión por RF, lleva <b>PROP_MODE=INTERNET</b> (el campo también se envía al subir). Uno sin confirmar se marca <b>QSO_COMPLETE=?</b>, y la frecuencia solo propuesta no se exporta como la del contacto. Los ya publicados salen como se registraron. El estándar ADIF define esos valores, pero no obliga a otros programas a tenerlos en cuenta.</li>
+<li><b>Intercambio</b>: el libro clasifica por los medios que observó tu estación (RF, Mixto, Internet o Indeterminado). Un envío por RF sin ACK o REJ de la otra estación es solo un <b>intento</b> y no acredita un contacto por RF; el detalle separa intentos, entrega local y envíos confirmados. Un ACK por APRS-IS prueba que el mensaje llegó, no que viajara por RF.</li>
+<li><b>Enlaces</b>: los http y https de los mensajes y del detalle se abren con un clic, tras confirmar el servidor y la dirección completa; clic derecho para abrir o copiar el enlace o el mensaje. Vale también para los CQ y boletines recibidos.</li>
+<li><b>QRZ</b>: guardá tu clave en Configuración › Comunicaciones. Subir pide confirmación cada vez; si la frecuencia es la propuesta (144,390 MHz) también pide confirmarla. Un contacto sin recepción y transmisión por RF pide además <b>reconocerlo</b> en una casilla aparte: no está comprobado que QRZ muestre o conserve PROP_MODE, así que allí puede verse como un contacto de radio normal. Los de solo Internet o indeterminados no se suben. Si el resultado quedó incierto, usá <b>Verificar en QRZ</b> antes de reintentar. «Confirmado» lo decide QRZ.</li>
+</ul>
+
+<h2 id="tx">5. Transmisión</h2>
+<div class="note">La transmisión por RF requiere licencia de radioaficionado vigente. El programa no la verifica: la declaración queda a cargo del operador.</div>
+<ul>
+<li>Prepará el perfil (función con transmisión, salida de audio WinMM y PTT por puerto serie RTS/DTR o VOX) y encendé la llave en <b>Transmisión APRS</b> (indicador <b>TX</b>). Ahí están también el envío de posición y los interruptores de las balizas, del reenvío de Internet a radio y del digipeater. Apagar la llave tiene prioridad sobre todo.</li>
+<li><b>La habilitación persiste.</b> La llave se guarda en el perfil: al reiniciar la aplicación o el equipo, o al instalar una versión nueva, el motor vuelve a arrancar con la TX habilitada. Si un fallo de PTT o audio la bloquea, la llave se apaga sola y queda apagada. Para no transmitir tras un reinicio, apagala antes.</li>
+<li><b>Completada</b> significa que la aplicación entregó el audio y liberó el PTT; <b>no</b> que otra estación lo recibió.</li>
+<li>Protecciones: canal libre y 5 s de silencio, una sola cola, 10 s como máximo por transmisión, 30 s entre emisiones y 30 por hora (valores de fábrica).</li>
+<li><b>Balizas</b>: posición, estado u objeto, por radio o Internet. Usá textos distintos para cada medio. Por radio, evitá intervalos menores de 10 minutos.</li>
+<li><b>iGate</b>: lo recibido por radio se publica en APRS-IS. El reenvío de Internet a radio (apagado de fábrica) entrega solo mensajes a estaciones locales oídas recientemente.</li>
+<li><b>Confirmación externa</b>: solo cuenta si tu paquete vuelve por APRS-IS subido por el iGate de otra estación; la aplicación usa para ello una segunda conexión de solo recepción.</li>
+</ul>
+
+<h2 id="digi">Digipeater</h2>
+<ul>
+<li>Repite por radio paquetes de otras estaciones. Viene <b>desactivado</b>; usalo solo si tu red lo necesita.</li>
+<li>Se configura en <b>Configuración › Transmisión</b> y se enciende en <b>Transmisión APRS</b> sin detener el motor. <b>Fill-in</b> atiende solo <code>WIDE1-1</code>; <b>Regional</b>, las rutas <code>WIDEn-N</code> que marques. En <b>Indicativos excluidos</b>, <code>CX1AA</code> cubre todos sus SSID y <code>CX1AA-2</code> solo ese.</li>
+<li>Requisitos: transmisión encendida, entrada <b>ASIO, WinMM o WASAPI</b> (en estas dos, de 1 o 2 canales) y <b>silenciador del receptor abierto</b>. No funciona con TNC KISS.</li>
+<li>Transmite tras 200 ms de canal libre, comprobando paquetes y también voz o portadora. Al iniciar espera oír una primera señal; si no puede evaluar el canal, no transmite y muestra el motivo en Diagnóstico › Monitor del motor. Señales muy débiles pueden no detectarse. Cada repetición caduca a los 5 s; límites de fábrica 6 por minuto y 60 por hora.</li>
+<li>En el Registro, «Retransmitida» significa completada en tu equipo. La línea rosa del mapa (capa TX RF) indica que otra estación la recibió.</li>
+</ul>
+
+<h2 id="psk">PSK Reporter</h2>
+<ul>
+<li>Opcional y <b>apagado de fábrica</b>. Informa a <code>pskreporter.info</code> qué estaciones oíste <b>por radio</b> (1200 baudios, frecuencia configurada). Nunca informa lo recibido por APRS-IS, el historial ni tus propias transmisiones. Publica tu indicativo y el locator de tu posición fija: con posición por GPS o sin frecuencia en el perfil no informa nada.</li>
+<li>Se enciende en <b>Configuración › APRS-IS</b> (casilla «Enviar recepciones RF a PSK Reporter»), también con el motor en marcha; al apagarlo se descarta lo pendiente.</li>
+<li>Se informa el origen de una recepción directa o el <b>último digipeater identificado</b>, nunca el origen de una repetida; si la ruta no permite identificarlo, no se informa. Como máximo un envío cada 5 minutos y cada estación una vez cada 20 minutos.</li>
+<li>El <b>Registro</b> tiene la clase «PSK Reporter»: cada envío figura como «Enviado por UDP» o «Error» y se une con las recepciones que contiene. UDP no confirma: «enviado» no significa aceptado ni publicado en el servicio.</li>
+</ul>
+
+<h2 id="visor">Visor 3D</h2>
+<ul>
+<li>Abrí un recorrido desde la ficha de una estación (<b>Abrir en 3D</b>) o un recorrido guardado. Aparece <b>completo, encuadrado y en pausa</b>, visto desde un costado y algo desde arriba para apreciar la altura.</li>
+<li><b>Trayectoria</b>: el color indica la altitud (o la velocidad); el grosor se cambia en <b>Capas y ajustes</b>. Las observaciones son puntos; una línea discontinua es una interpolación entre observaciones muy separadas; donde no hay datos no se dibuja línea. Los círculos huecos de los hitos son estimaciones; «última posición recibida» no es el aterrizaje.</li>
+<li><b>Cámara</b>: arrastrar gira; botón derecho o Mayús + arrastrar desplaza; rueda acerca; doble clic o <kbd>R</kbd> restablece.</li>
+<li><b>Reproducción</b>: <kbd>Espacio</kbd> reproduce o pausa, <kbd>←</kbd> <kbd>→</kbd> cambian de observación; velocidad ajustable; en vivo para estaciones activas.</li>
+<li>Paneles de estación, telemetría, recepciones y gráficos. La representación (modelo) se elige en <b>Capas y ajustes</b>.</li>
+<li>Los tramos interpolados, los eventos inferidos y los modelos son <b>estimaciones o ilustraciones</b> y se rotulan; los huecos de datos no se rellenan. Sin credencial de Cesium Ion el mapa es básico, sin relieve.</li>
+</ul>
+
+<h2 id="meteo">Meteorología en el Visor 3D (en evaluación)</h2>
+<ul>
+<li><b>Activar</b>: en el Visor 3D, <b>Capas → Meteorología → Nubosidad regional 3D</b>. Está apagada por defecto. La calidad gráfica empieza en <b>Automática</b>.</li>
+<li><b>Qué muestra</b>: las nubes de la región en la hora que se está viendo, con datos del satélite GOES-East (NOAA), uno cada 20 minutos. Sirve para recorridos guardados y en vivo.</li>
+<li><b>Qué es cierto y qué no</b>: dónde hay nube y la altura de su cima las mide el satélite. El espesor y la base son <b>estimados</b>. La forma y la textura son <b>ilustrativas</b>. El satélite solo ve la capa de arriba: puede haber nubes debajo que no se dibujan. El recorrido y los enlaces se ven tenues también bajo las nubes. Con <b>Aclarar las nubes delante del objeto</b> (activado) se transparenta lo que queda delante del objeto seguido.</li>
+<li><b>Terreno rayado: sin datos</b>. <b>No significa cielo despejado.</b></li>
+<li><b>Límites</b>: solo América y el océano cercano; datos desde 2018; en vivo llegan con unos 15 a 35 minutos de demora. <b>No se representan lluvia ni tormentas</b>; los datos de estaciones meteorológicas APRS se ven en la <b>vista Estación</b>, no en el Visor 3D.</li>
+<li><b>Datos e Internet</b>: unos 3,5 MB por cada 20 minutos de vuelo (unos 10 MB por hora). Lo ya visto se reutiliza sin conexión. Espacio máximo: 50, 200 o 500 MB.</li>
+<li><b>Rendimiento</b>: si el equipo no llega, la calidad baja sola o la meteorología hace una pausa. No interviene en la radio. Con la ventana en la bandeja o minimizada, el Visor 3D deja de dibujar.</li>
+</ul>
+
+<h2 id="datos">Datos y respaldos</h2>
+<ul>
+<li><b>Historial</b>: de fábrica 30 días de paquetes, 90 de eventos y hasta 256 MB. Reducirlo muestra qué se perderá y pide autorización. Los recorridos guardados y el libro de guardia no vencen.</li>
+<li><b>Respaldos</b>: guardan tu configuración, perfiles, credenciales protegidas, historial, mensajes, recorridos, libro de guardia y registros de Dire Wolf, no el programa. Se crean solos una vez al día (podés cambiarlo) o con <b>Crear respaldo</b>, sin detener la estación.</li>
+<li>Elegí uno para ver su contenido, <b>Verificar</b>, <b>Restaurar</b>, <b>Exportar</b>, <b>Proteger</b> o <b>Eliminar</b>. Exportá cada tanto una copia a otro disco.</li>
+<li><b>Restaurar</b> reinicia la aplicación: la estación se interrumpe unos instantes y antes se guarda un respaldo de seguridad. No se puede restaurar un respaldo hecho con una versión posterior. En otro equipo o usuario de Windows las credenciales no se recuperan: volvé a escribirlas.</li>
+<li><b>Conservación</b>: como máximo 7 automáticos, 60 días y 1024 MB (ajustable). Los manuales, los protegidos y el más reciente no se eliminan solos.</li>
+<li><b>Almacenamiento</b>: muestra cuánto ocupa cada cosa y cuánto se puede recuperar. <b>Limpiar</b> retira temporales, registros antiguos, instaladores sobrantes y cachés, y pide confirmación. Nunca toca tus datos ni respaldos. La limpieza automática diaria se puede apagar.</li>
+<li><b>Copias de versiones</b>: lo que guarda cada actualización para poder volver atrás. Se eliminan solo si vos lo confirmás.</li>
+</ul>
+
+<h2 id="act">Actualizaciones</h2>
+<ul>
+<li><b>Configuración › Actualizaciones</b> muestra la versión instalada y sus novedades. La aplicación consulta el canal firmado <code>aprs-station-updates.web.app</code> al abrir y cada 12 horas.</li>
+<li><b>Actualizar</b> descarga y verifica con la estación en marcha e instala solo si lo confirmás; conserva perfiles, historial y ajustes, vuelve a iniciar la estación y restaura la versión anterior si la nueva falla. Podés cambiar la vista (mapa, filtros, paneles) mientras tanto: eso no cuenta como fallo.</li>
+<li><b>Ventana de actualización</b>: una sola ventana muestra la versión de origen y destino, la etapa (descarga, verificación, respaldo, instalación, reapertura, comprobación y, si hace falta, restauración) y el resultado: completada, no se actualizó o versión anterior restaurada. El porcentaje aparece solo en la descarga. Antes de que empiece la instalación se puede <b>Cancelar</b>; después se puede minimizar, pero no se cierra hasta terminar. Ante un error: <b>Ver detalle técnico</b> y <b>Copiar detalle</b>; el registro completo queda en <code>%LOCALAPPDATA%\AprsStation1\logs-actualizacion</code>.</li>
+<li><b>Al pasar de la candidata 33 a la 34</b>, la descarga, la verificación y el respaldo todavía los hace la 33 (se ven en Configuración y puede aparecer unos segundos una consola de Windows): la ventana nueva aparece al empezar la instalación y oculta esa consola.</li>
+<li><b>Versiones del canal</b>: fecha, novedades y disponibilidad de cada versión publicada. <b>Volver a esta versión</b> crea antes un respaldo de tus datos y avisa lo que cambia. Solo se puede volver a la candidata 13 o posterior. Si el canal aún no publica la lista, se indica.</li>
+<li><b>Si la pantalla no abre</b> (candidatas 29, 30 y 31: «Object reference not set to an instance of an object»), no se puede actualizar desde la aplicación. Con el paquete de recuperación, en tu propio PowerShell: <code>powershell -ExecutionPolicy Bypass -File .\Recuperar-APRS-Station.ps1</code> (con <code>-SoloVerificar</code> solo comprueba). Verifica la firma y el SHA-256, pide confirmación y usa el actualizador de siempre: respalda, instala, comprueba y restaura si algo falla.</li>
+</ul>
+
+<h2 id="diag">6. Diagnósticos</h2>
+<ul>
+<li><b>Monitor del motor</b>: audio de entrada, pérdidas, nivel, Dire Wolf, canal y DCD, cola y PTT, APRS-IS, base de datos y errores.</li>
+<li><b>Cómo leer los estados</b>: <i>En marcha</i> (servicio activo), <i>Actividad reciente</i> (se oyeron paquetes hace poco), <i>Advertencia</i>, <i>Fallo</i>, <i>Prueba no realizada</i> y <i>Operación bloqueada</i> (una protección impide actuar; no es un fallo). Que no haya tráfico no es una avería. La saturación del nivel RX también aparece en las alertas.</li>
+<li><b>Pruebas de audio y PTT</b>: solo en la pestaña <i>Pruebas</i> de Radio y audio. «Activar PTT (sin audio)» acciona RTS/DTR y <b>puede emitir portadora</b>; que la operación serie se complete no equivale a su confirmación física, que marca usted.</li>
+<li><b>Alertas</b>: la campana de la barra superior muestra las activas, recuperadas e históricas.</li>
+<li><b>Configuración › Diagnóstico › Exportar diagnóstico</b>: texto con versión, sistema, estado, configuración sin credenciales y alertas. Revisalo antes de compartirlo.</li>
+<li>Registros en <code>%LOCALAPPDATA%\AprsStation1\logs</code>.</li>
+</ul>
+
+<h2 id="problemas">Problemas frecuentes</h2>
+<table>
+<tr><th>Problema</th><th>Qué revisar</th></tr>
+<tr><td>El motor no inicia</td><td>El aviso en pantalla y las alertas: passcode sin guardar, perfil incompleto o dispositivo de audio ocupado por otro programa</td></tr>
+<tr><td>No se recibe nada por radio</td><td>Dispositivo y canal, nivel de audio, frecuencia, silenciador y actividad en la zona</td></tr>
+<tr><td>APRS-IS no conecta</td><td>Internet, passcode, servidor; se reintenta solo</td></tr>
+<tr><td>No deja transmitir</td><td>Llave TX, función del perfil, salida de audio y puerto del PTT; si hubo un fallo, la llave quedó apagada</td></tr>
+<tr><td>El digipeater no repite</td><td>Motivo del canal en el Monitor del motor, silenciador abierto, tipo de entrada, llave TX</td></tr>
+<tr><td>No aparece una estación en el mapa</td><td>Capas activas, filtro de antigüedad y si su paquete trae una posición válida</td></tr>
+<tr><td>El mapa no muestra satélite o relieve</td><td>Credencial de Cesium Ion e Internet</td></tr>
+<tr><td>Aviso de datos «redirigidos»</td><td>La aplicación se abrió desde un entorno virtualizado: cerrala y abrila desde el acceso normal</td></tr>
+</table>
+
+<h2 id="ayuda">7. Ayuda y límites conocidos</h2>
+<ul>
+<li><b>Configuración › Aplicación</b> reúne <b>Manual</b>, <b>Acerca de</b> (versión, compilación, desarrollador CX4DPG, asistencia de ChatGPT de OpenAI y Claude Code de Anthropic, créditos) y <b>Sugerencias</b>, que abre un borrador de correo para <code>cx4dpg@gmail.com</code>; lo escribís y lo enviás vos. Si Windows no puede abrirlo, se ofrece copiar la dirección y el texto.</li>
+<li>No emite REJ; no controla el PTT por CAT ni CM108; no transmite por TNC KISS; solo tema oscuro; al mover la ventana entre monitores con distinta escala no se reescala.</li>
+<li>No mide RSSI, SNR, potencia ni ocupación del canal.</li>
+</ul>
+</body></html>

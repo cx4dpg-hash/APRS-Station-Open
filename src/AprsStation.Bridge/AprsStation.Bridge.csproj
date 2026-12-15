@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(AprsTargetFramework)</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>AprsStation.Bridge</AssemblyName>
+    <RootNamespace>AprsStation.Bridge</RootNamespace>
+    <!-- Codigo derivado del puente asio8-bridge (propio del proyecto), escrito sin anotaciones de nulabilidad. -->
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- NAudio.Asio 2.2.1 (MIT): los mismos binarios fijados que usa el resto del proyecto (lib/naudio, ver LICENSE-NAudio.txt). Solo se usa AsioDriver (interop COM de ASIO). -->
+    <Reference Include="NAudio.Asio"><HintPath>..\..\lib\naudio\NAudio.Asio.dll</HintPath></Reference>
+    <Reference Include="NAudio.Core"><HintPath>..\..\lib\naudio\NAudio.Core.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

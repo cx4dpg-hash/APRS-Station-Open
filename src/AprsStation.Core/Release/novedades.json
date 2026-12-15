@@ -1,0 +1,598 @@
+{
+  "features": [
+    "Recepción APRS por radio (Dire Wolf) e iGate hacia APRS-IS.",
+    "Mapa 2D con satélite, referencias, OpenStreetMap o mapa oscuro; recorridos, medición y enlaces de radio.",
+    "Visor 3D con relieve, reproducción de recorridos, cámaras de seguimiento, telemetría y meteorología regional opcional (en evaluación).",
+    "Registro unificado de recepciones, envíos, mensajes y reenvíos.",
+    "Comunicaciones: mensajes, CQ y boletines, y Libro de guardia con QRZ (cada subida requiere su autorización).",
+    "Almacenamiento con retención configurable y gestión de respaldos; actualización firmada con restauración automática."
+  ],
+  "versions": [
+    {
+      "version": "2.0.1",
+      "date": "14/12/2026",
+      "summary": "Versión preparada para distribución pública: símbolos propios donde la licencia no constaba, licencias completas y datos de prueba ficticios.",
+      "changes": [
+        "Símbolos del mapa: se conservan los que tienen licencia declarada; los demás (incluidos los logotipos y las letras de superposición) se reemplazan por dibujos propios genéricos.",
+        "El instalador incluye las licencias de CesiumJS y WebView2 y el código fuente correspondiente de Dire Wolf.",
+        "Los datos de prueba incluidos en el programa usan indicativos y posiciones ficticios."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0",
+      "date": "14/12/2026",
+      "summary": "APRS Station 2.0 definitiva: reúne lo entregado en las versiones candidatas, sin cambios de funcionamiento respecto de la candidata 48.",
+      "changes": [
+        "Primera versión estable de APRS Station 2.0, aprobada por el propietario."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc48",
+      "date": "08/12/2026",
+      "summary": "Respaldos sin el cerrojo de PSK Reporter, crédito de OpenStreetMap con su licencia y teselas del mapa nativo según la política de uso.",
+      "changes": [
+        "Los respaldos y la restauración ya no incluyen el archivo temporal de bloqueo de PSK Reporter (psk-reporter-state.json.lock); el estado de PSK Reporter (psk-reporter-state.json) se sigue conservando.",
+        "El Visor 3D y el mapa 2D muestran «© OpenStreetMap contributors» con enlace a la licencia; los enlaces de estas páginas se abren por la apertura segura de la aplicación, con la dirección completa y confirmación.",
+        "Mapa nativo: una tesela vencida de OpenStreetMap ya no se muestra sin conexión; se revalida con el servidor y, si no hay red, no se dibuja. En línea no cambia nada."
+      ]
+    },
+    {
+      "version": "2.0.0-rc47",
+      "date": "05/12/2026",
+      "summary": "Mapa: las estaciones que se desplazaron muestran solas su recorrido del período elegido.",
+      "changes": [
+        "Al elegir el período, el mapa dibuja los recorridos de las estaciones que se movieron, sin seleccionarlas, y los actualiza al llegar posiciones nuevas.",
+        "El recorrido (violeta, recto, un punto por posición) une solo posiciones recibidas y es distinto de los enlaces de radio; si pasan más de 30 minutos sin posición, la línea se corta.",
+        "Respeta las capas: con APRS-IS oculta, el recorrido usa solo lo recibido por radio. Las estaciones quietas conservan solo su marcador."
+      ]
+    },
+    {
+      "version": "2.0.0-rc46",
+      "date": "05/12/2026",
+      "summary": "Mapa: ocultar la capa APRS-IS no detiene la recepción de la zona, y cada estación del período aparece con su última posición.",
+      "changes": [
+        "Ocultar la capa APRS-IS solo cambia lo que se ve: la zona sigue pedida al servidor y lo recibido mientras tanto aparece al volver a mostrarla.",
+        "El mapa carga la última posición de cada estación u objeto del período, por RF y por APRS-IS, aunque en una zona concurrida haya miles de paquetes posteriores.",
+        "Lo recibido solo por APRS-IS no se muestra como recepción por radio."
+      ]
+    },
+    {
+      "version": "2.0.0-rc45",
+      "date": "04/12/2026",
+      "summary": "PSK Reporter: la estación oída se informa con su locator; los envíos quedan en el Registro y el interruptor funciona con el motor en marcha.",
+      "changes": [
+        "Registro: clase «PSK Reporter» con filtro propio para envíos y errores (estación reportada, receptor, frecuencia, hora y resultado); «Eventos relacionados» une cada envío con sus recepciones RF. No es una transmisión por radio.",
+        "El resultado dice «Enviado por UDP»: no consta que el servicio lo haya aceptado o publicado.",
+        "Configuración › APRS-IS: «Enviar recepciones RF a PSK Reporter» se activa y desactiva con el motor en marcha; al apagarlo se descarta lo pendiente y no cambia la transmisión."
+      ],
+      "fixes": [
+        "PSK Reporter ubicaba a la estación oída en un punto genérico del país: ahora se envía su locator cuando sale de sus propias posiciones (nunca de la estación de origen de una trama repetida)."
+      ]
+    },
+    {
+      "version": "2.0.0-rc44",
+      "date": "04/12/2026",
+      "summary": "PSK Reporter: ahora se pueden informar al servicio las estaciones oídas por radio (opción apagada de origen).",
+      "changes": [
+        "Configuración › APRS-IS › PSK Reporter: la casilla activa el envío real; publica su indicativo, un locator de 6 caracteres, la frecuencia configurada y las estaciones oídas por radio.",
+        "Un envío como máximo cada 5 minutos y cada estación cada 20. «Enviado» no significa publicado: se comprueba en pskreporter.info.",
+        "Una prueba local activada en la versión anterior no empieza a publicar sola."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc43",
+      "date": "04/12/2026",
+      "summary": "GPS: la posición ya no pierde la altitud, la velocidad o el rumbo entre un dato y el siguiente.",
+      "changes": [
+        "La posición nueva se usa cuando llegan sus datos completos; si el receptor deja de enviar una parte, se usa lo que llega."
+      ],
+      "fixes": [
+        "Corregido: una baliza con ubicación por GPS podía salir sin altitud (o sin velocidad y rumbo) según el instante en que se armaba."
+      ]
+    },
+    {
+      "version": "2.0.0-rc42",
+      "date": "04/12/2026",
+      "summary": "PSK Reporter en modo de prueba local: todavía no informa nada a Internet.",
+      "changes": [
+        "Configuración › APRS-IS › PSK Reporter: opción desactivada de origen para preparar el informe de lo oído por radio. En esta etapa los datos van solo a esta PC; nada llega a PSK Reporter.",
+        "Pendiente: no se comprobó con recepción de radio real ni la aceptación o publicación en PSK Reporter."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc41",
+      "date": "03/12/2026",
+      "summary": "El mapa dibuja los recorridos por saltos, también en cobertura y récords.",
+      "changes": [
+        "Continuo: el tramo que toca tu estación. Discontinuo: los tramos entre otras estaciones. Si falta un salto o su posición, la ruta queda parcial y no se une."
+      ],
+      "fixes": [
+        "Corregido (desde la RC31): la cobertura observada unía tu estación con el récord «vía digipeater» con una sola línea discontinua directa.",
+        "Corregido: las retransmisiones del digipeater con varios saltos se dibujaban continuas en todos los tramos."
+      ]
+    },
+    {
+      "version": "2.0.0-rc40",
+      "date": "03/12/2026",
+      "summary": "Elegí en Capas cuánto de la ruta de tu transmisión se dibuja.",
+      "changes": [
+        "Capas › Transmisión propia (con TX RF encendida): «Primer receptor confirmado» o «Ruta completa documentada» (predeterminado). No cambia la recepción RF ni la ficha."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc39",
+      "date": "03/12/2026",
+      "summary": "El mapa muestra quién recibió tu transmisión, también cuando la oís repetida por radio.",
+      "changes": [
+        "Línea naranja continua: de tu estación al primer receptor confirmado. Discontinua: tramos posteriores hasta otro digipeater; raya y punto: hasta el iGate que la subió a Internet.",
+        "La ficha de «Mi estación» indica fuente, hora y certeza, los tramos posteriores documentados o que no se encontraron. No se dibujan receptores supuestos."
+      ],
+      "fixes": [
+        "Corregido: una baliza propia repetida por un digipeater y oída de vuelta quedaba sin confirmación y sin enlace si no llegaba además por APRS-IS."
+      ]
+    },
+    {
+      "version": "2.0.0-rc38",
+      "date": "03/12/2026",
+      "summary": "Gráficos de 24 horas y 7 días; Detalles abre enseguida.",
+      "changes": [
+        "Nueva pestaña Gráficos en Detalles: meteorología, telemetría con unidad publicada y campos del comentario de esa estación en las últimas 24 horas o 7 días. Viento y ráfaga se ven juntos o por separado.",
+        "No se interpola: los huecos son datos que faltan. Al elegir un punto se ve su fecha y vía, y se puede abrir la observación original.",
+        "Sin precipitación, comparación entre estaciones, exportación ni actualización en vivo."
+      ],
+      "fixes": [
+        "La ventana de Detalles aparece enseguida con un indicador de carga y lee el historial sin quedar bloqueada."
+      ]
+    },
+    {
+      "version": "2.0.0-rc37",
+      "date": "03/12/2026",
+      "summary": "Meteorología APRS en la vista Estación.",
+      "changes": [
+        "La vista Estación y el detalle de cada paquete muestran temperatura, viento, humedad y presión de los informes meteorológicos APRS, con la fecha en que se recibieron y, aparte, la hora que declara el paquete. Cada lectura sale de una sola observación; lo que no vino figura como no informado.",
+        "La entrada por la red CWOP se indica solo cuando la ruta la declara; no es una garantía de calidad.",
+        "Corregido: el viento de una estación meteorológica ya no aparece como velocidad y rumbo de la estación.",
+        "La precipitación y los gráficos meteorológicos no están incluidos."
+      ]
+    },
+    {
+      "version": "2.0.0-rc36",
+      "date": "03/12/2026",
+      "summary": "Vista Estación: lo conservado de un indicativo en una sola pantalla.",
+      "changes": [
+        "Detalles (desde el mapa) y el botón Estación (en la ficha del Registro) abren una vista con la actividad por radio y por APRS-IS, la llegada directa o por digipeater, la última posición, estado, telemetría y equipo, y la cantidad de mensajes y QSO.",
+        "Cuenta solo el indicativo exacto, con su SSID, y solo lo que conserva el historial local. Cada dato lleva fecha y fuente; los valores subrayados abren la observación original.",
+        "Telemetría: se conserva la etiqueta que publica la estación y se declara sin confirmar lo que no explica."
+      ],
+      "fixes": [
+        "El nivel de audio de las recepciones por radio vuelve a guardarse en cada paquete, no solo en el primero. Las recepciones anteriores no se completan.",
+        "En las pruebas aisladas ya no puede abrirse el navegador desde un enlace."
+      ]
+    },
+    {
+      "version": "2.0.0-rc35",
+      "date": "03/12/2026",
+      "summary": "La telemetría de la ficha se lee sin conocer el protocolo.",
+      "changes": [
+        "La ficha muestra primero las mediciones con nombre y unidad cuando las definiciones que publica la estación lo permiten; la etiqueta original queda entre paréntesis y lo que no se puede identificar se dice.",
+        "Los canales digitales se agrupan por estado, respetando la polaridad publicada; los canales sin uso y las unidades «None» ya no ocupan una línea.",
+        "Secuencia, valores brutos, coeficientes, bits y definiciones quedan en «Detalle técnico de telemetría», plegado; la ficha solo reserva su espacio al desplegarlo."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc34",
+      "date": "02/12/2026",
+      "summary": "Una sola ventana de actualización con las etapas reales, y ficha del Registro que ya no queda recortada.",
+      "changes": [
+        "Actualizar muestra una única ventana compacta con la versión de origen y destino, la etapa en curso y el resultado final: completada, error o versión anterior restaurada. El porcentaje aparece solo durante la descarga.",
+        "Las consolas auxiliares quedan ocultas; el registro de diagnóstico se conserva y, ante un error, se puede ver y copiar el detalle técnico.",
+        "Al actualizar desde la candidata 33, la ventana nueva aparece a partir de la instalación; desde esta versión en adelante acompaña también la descarga, la verificación y el respaldo."
+      ],
+      "fixes": [
+        "Registro: el panel de la ficha calcula la altura que necesita según el ancho, el texto y la escala de Windows; ya no se puede achicar hasta recortarla y se amplía al elegir una ficha más larga. Solo si no cabe en pantalla aparece desplazamiento."
+      ]
+    },
+    {
+      "version": "2.0.0-rc33",
+      "date": "02/12/2026",
+      "summary": "Cobertura y récords más legible y descripción neutral de destinos AX.25 no identificados.",
+      "changes": [
+        "Cobertura y récords: las columnas resumen calidad, fecha y fuente; al elegir un récord o un receptor, el panel inferior muestra la evidencia completa, que se puede seleccionar y copiar."
+      ],
+      "fixes": [
+        "La ficha de un paquete ya no afirma que un destino AX.25 no identificado (por ejemplo QX5JIH-7) sea software ni que no sea una estación."
+      ]
+    },
+    {
+      "version": "2.0.0-rc32",
+      "date": "02/12/2026",
+      "summary": "Corrige que Configuración › Actualizaciones no abría desde la candidata 29.",
+      "changes": [],
+      "fixes": [
+        "Configuración › Actualizaciones vuelve a abrir, muestra las novedades, consulta el canal y presenta las versiones. En las candidatas 29, 30 y 31 fallaba con «Object reference not set to an instance of an object».",
+        "Si un panel de Configuración no puede abrirse, el error completo queda en logs\\arranque.log."
+      ]
+    },
+    {
+      "version": "2.0.0-rc31",
+      "date": "02/12/2026",
+      "summary": "Filtros por origen según la evidencia, estadísticas en el Registro y récords de cobertura observada.",
+      "changes": [
+        "Filtro «Origen» en el Registro y en los filtros del mapa: RF propia directa o por digipeater, RF externa conocida por APRS-IS, APRS-IS directo y origen desconocido; en el Registro, además, copias de mi iGate, TX propia, retransmisiones y eventos del sistema.",
+        "Estadísticas dentro del Registro: paquetes y estaciones oídas, directos y por digipeater, entregas a APRS-IS separadas de las confirmaciones externas, retransmisiones, descartes con motivo y evolución por día, semana o mes sobre el historial conservado.",
+        "Cobertura y récords observados, separados en recepción y transmisión, directos y por digipeater, con receptores confirmados, distancia, fecha, calidad de las posiciones y evidencia. Se conservan aunque venza el historial.",
+        "Capas de récords en el mapa, apagadas de fábrica. No es cobertura teórica ni incluye receptores desconocidos."
+      ]
+    },
+    {
+      "version": "2.0.0-rc30",
+      "date": "02/12/2026",
+      "summary": "La exportación ADIF y la subida a QRZ dicen lo mismo que la clasificación; los boletines y la confirmación de subida se ven completos.",
+      "changes": [
+        "Un intercambio mixto sin un par completo por radio (recepción y transmisión por RF) se exporta y se envía con ADIF PROP_MODE=INTERNET. Subirlo a QRZ exige además reconocerlo en la confirmación: no está comprobado que QRZ muestre o conserve ese dato.",
+        "La actualización ya no se revierte por cambiar una preferencia de vista mientras se comprueba la versión nueva; perfiles, credenciales, ajustes de operación y salud se siguen verificando.",
+        "Un envío incierto que se reintenta vuelve a pasar los controles de publicación antes de enviarse.",
+        "En el archivo ADIF, un QSO sin confirmar se marca como no completado (QSO_COMPLETE=?), con las etapas de envío y el motivo por el que no se publica; la frecuencia propuesta sin evidencia ya no figura como la del contacto en los QSO de Internet o indeterminados.",
+        "Los QSO ya publicados en QRZ se exportan como se registraron.",
+        "CQ y boletines recibidos: el texto completo en varias líneas, enlaces clicables con confirmación y copia desde el clic derecho.",
+        "La confirmación de subida a QRZ muestra todas las columnas sin recortes."
+      ]
+    },
+    {
+      "version": "2.0.0-rc29",
+      "date": "02/12/2026",
+      "summary": "La clasificación de un QSO distingue intento, entrega local y confirmación; los enlaces de los mensajes se abren de forma segura y las burbujas pasan a tonos grafito.",
+      "changes": [
+        "Un envío por RF sin ACK ni REJ de la otra estación es solo un intento: ya no acredita por sí solo un contacto por RF. El detalle del QSO muestra por separado los intentos, la entrega local y los envíos confirmados.",
+        "Un ACK recibido por APRS-IS prueba que la otra estación recibió el mensaje, no que el recorrido fuera por RF; así se indica. Los QSO ya publicados en QRZ conservan la clasificación con que se registraron.",
+        "Los enlaces http y https de los mensajes y del detalle del Libro de guardia son clicables: se abren solo tras confirmar, mostrando el servidor y la dirección completa (se rechazan otros esquemas y las direcciones con usuario incrustado). Menú de clic derecho para abrir o copiar el enlace y copiar el mensaje.",
+        "El detalle del Libro de guardia ya no recorta textos ni URL: los rótulos largos pasan a su propia línea, aparecen todos los mensajes y la ficha del QSO ajusta el texto de las evidencias y permite abrir o copiar el enlace de la QSL.",
+        "Las burbujas de la conversación usan tonos del sistema grafito: lo recibido más oscuro a la izquierda y lo enviado más claro a la derecha."
+      ]
+    },
+    {
+      "version": "2.0.0-rc28",
+      "date": "02/12/2026",
+      "summary": "El diagnóstico distingue servicio en marcha, actividad, advertencia, fallo, prueba no realizada y operación bloqueada; las pruebas de audio y PTT están en un solo lugar.",
+      "changes": [
+        "El Monitor del motor usa un vocabulario único: «En marcha», «Actividad reciente», «Advertencia», «Fallo», «Prueba no realizada» y «Operación bloqueada» (cada estado con su color y su palabra). Que no haya tráfico o que Dire Wolf aún no haya mostrado DCD ya no se presenta como avería.",
+        "El aviso del medidor RX (saturación o pico cerca del límite) aparece también en las alertas, una sola vez y se da por recuperado tras 20 s de nivel normal; un nivel bajo o la falta de señal no generan aviso.",
+        "Las pruebas de PTT y de audio se hacen solo en la pestaña Pruebas: se quitaron los botones duplicados «TEST PTT» y «TEST AUDIO» de la pestaña de configuración.",
+        "Los textos aclaran que solo «Activar PTT (sin audio)» acciona la línea y puede emitir portadora, que la comprobación técnica del PTT no es la confirmación física del usuario y que un bloqueo de protección (VOX, TX bloqueada) no es un fallo.",
+        "Las tramas «(Not AX.25)» de Dire Wolf se registran como «RX inválido» con un motivo propio y su línea original completa."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc27",
+      "date": "02/12/2026",
+      "summary": "El recorrido del mapa 2D tiene el mismo tratamiento que el del Visor 3D.",
+      "changes": [
+        "El recorrido del mapa 2D lleva un contorno de contraste y un grosor configurable (Capas › Grosor del recorrido: fino, normal, grueso, muy grueso).",
+        "Los intervalos sin datos ya no se unen con ninguna línea y los tramos con más de 90 s entre observaciones se dibujan discontinuos, con el mismo criterio que el Visor 3D."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc26",
+      "date": "01/12/2026",
+      "summary": "Los enlaces de recepción y transmisión vuelven a dibujarse en el mapa, y la actividad RF de estaciones fijas se representa aunque el paquete no traiga posición.",
+      "changes": [
+        "Un mensaje recibido por RF de una estación fija (por ejemplo, definiciones de telemetría) ahora figura en el mapa con un marcador de posición de REFERENCIA: anillo discontinuo, con la fecha y la fuente de esa posición en su descripción.",
+        "La posición de referencia solo sale del indicativo exacto y solo si la estación es fija (posiciones coherentes de otros momentos) o la posición es de hace menos de 30 minutos; nunca se atribuye al paquete recibido.",
+        "El enlace animado de recepción se dibuja desde el último salto conocido (digipeater) hasta tu estación aunque el origen no tenga posición."
+      ],
+      "fixes": [
+        "Desde la 2.0.0-rc17 el mapa 2D no dibujaba ningún enlace de recepción ni de transmisión (la línea y su animación); se corrige.",
+        "Dos recepciones RF de un mensaje sin posición no aparecían en el mapa aunque el Registro las mostraba."
+      ]
+    },
+    {
+      "version": "2.0.0-rc25",
+      "date": "01/12/2026",
+      "summary": "Recorridos en el Mapa y en el Visor 3D: apertura completa, trayectoria más legible y guardados con nombre completo.",
+      "changes": [
+        "El Visor 3D abre un recorrido completo, encuadrado entero, en pausa y en perspectiva oblicua para apreciar la altura.",
+        "Trayectoria con contorno de contraste y grosor configurable (Fino, Normal, Grueso, Muy grueso), conservando los colores por altitud.",
+        "Los tramos entre observaciones separadas más de 90 s se dibujan discontinuos (interpolación directa) y los intervalos sin datos ya no se unen con ninguna línea.",
+        "Marcadores de hitos más claros: lo observado es un disco lleno; lo calculado o estimado, un anillo hueco; la última posición recibida no se presenta como aterrizaje.",
+        "Mapa 2D: la ficha y el rótulo de un guardado muestran su nombre completo, la lista de Guardados se ajusta a su contenido, queda un solo cierre y un botón permite aislar el recorrido de la actividad actual."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc24",
+      "date": "01/12/2026",
+      "summary": "Posiciones de las estaciones receptoras conservadas con el recorrido.",
+      "changes": [
+        "Cada receptor confirmado (iGate o digipeater) conserva su posición con su calidad, fecha y procedencia: histórica, aproximada o referencia anterior o posterior a la observación.",
+        "Los recorridos guardados conservan la posición de sus receptores aunque el historial venza; al abrirlos se completan con lo que el historial local ya tenga, sin tocar los puntos guardados.",
+        "La ficha de un guardado lista los receptores confirmados, su posición, la fecha y la distancia; el Visor 3D muestra la distancia a cada receptor.",
+        "Sin posición no se dibuja enlace ni se calcula distancia, y se indica por qué."
+      ],
+      "fixes": [
+        "Una posición de otro momento ya no se presenta como actual: se rotula como referencia anterior o posterior, con su fecha."
+      ]
+    },
+    {
+      "version": "2.0.0-rc23",
+      "date": "01/12/2026",
+      "summary": "Interpretación de paquetes APRS y ficha de detalles común en Registro y Mapa.",
+      "changes": [
+        "Ficha de detalles ampliable desde la tarjeta del mapa, igual a la del Registro: Detalle, Trama APRS y Eventos relacionados.",
+        "Mic-E: tipo de mensaje, altitud y equipo cuando su identificador es reconocido.",
+        "Telemetría T# y base-91, con los nombres, unidades y ecuaciones que publique la estación.",
+        "Recorrido: digipeaters identificados, saltos por alias y saltos solo inferidos, por separado.",
+        "Cada recepción por radio nueva guarda quién la decodificó (Dire Wolf o TNC KISS).",
+        "Estados que distinguen lo hecho en esta estación de la recepción confirmada por otros."
+      ],
+      "fixes": [
+        "Dos transmisiones directas con el mismo contenido ya no se agrupan como una.",
+        "El destino de un paquete Mic-E ya no se describe como identificador de software.",
+        "La tarjeta del mapa toma posición, velocidad, rumbo y altitud de una misma observación."
+      ]
+    },
+    {
+      "version": "2.0.0-rc22",
+      "date": "01/12/2026",
+      "summary": "Respaldos personales, versiones anteriores y mantenimiento del almacenamiento.",
+      "changes": [
+        "Respaldos personales compactos (configuración, perfiles, credenciales protegidas y datos): manuales y automáticos, con verificación, exportación, restauración y política de conservación.",
+        "Configuración › Datos y respaldos › Almacenamiento: cuánto ocupa la aplicación y limpieza de temporales, registros antiguos, instaladores y cachés.",
+        "Configuración › Actualizaciones muestra las versiones del canal y permite volver a una anterior compatible.",
+        "El actualizador conserva una sola copia de ejecutables para recuperarse.",
+        "Manual de usuario actualizado."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc21",
+      "date": "30/11/2026",
+      "summary": "Entradas de audio de Windows: ahora se puede elegir el canal.",
+      "changes": [
+        "Con WinMM o WASAPI se puede elegir el canal 1 o 2 de la interfaz; la recepción y la detección del canal libre usan ese mismo audio."
+      ],
+      "fixes": [
+        "En interfaces estéreo, la recepción ya no depende de qué canal entregue Windows."
+      ]
+    },
+    {
+      "version": "2.0.0-rc20",
+      "date": "30/11/2026",
+      "summary": "Digipeater: arranque más seguro y detección de portadora también con entradas de Windows.",
+      "changes": [
+        "La detección de voz y portadoras funciona con entradas ASIO, WinMM y WASAPI."
+      ],
+      "fixes": [
+        "Una portadora que ya estuviera presente al iniciar el motor no se toma por canal libre: se espera una primera señal completa que confirme el ruido de fondo."
+      ]
+    },
+    {
+      "version": "2.0.0-rc19",
+      "date": "30/11/2026",
+      "summary": "Digipeater: detecta también voz y portadoras sin datos, y protege el historial al volver a una versión anterior.",
+      "changes": [
+        "Antes de retransmitir se comprueba, además del DCD, si hay portadora en el audio recibido: voz o portadora sin datos también ocupan el canal.",
+        "Si el canal no se puede evaluar (silenciador cerrado, sin audio o entrada que no es ASIO) no se retransmite, y se indica el motivo."
+      ],
+      "fixes": [
+        "Las retransmisiones se guardan aparte del historial de emisiones propias: una versión anterior no las muestra como tuyas y se conservan para cuando se vuelva."
+      ]
+    },
+    {
+      "version": "2.0.0-rc17",
+      "date": "30/11/2026",
+      "summary": "Digipeater: protecciones de canal reforzadas, confirmación por radio y correcciones de interfaz. Sigue apagado de fábrica.",
+      "changes": [
+        "Una retransmisión exige 200 ms continuos de canal libre.",
+        "Si Dire Wolf se reinicia o deja de llegarle audio, el estado del canal pasa a desconocido y no se retransmite.",
+        "Una retransmisión queda confirmada también cuando se oye por radio que otro digipeater la repitió."
+      ],
+      "fixes": [
+        "La línea rosa del mapa ya no tapa la línea de recepción.",
+        "El panel de transmisión se ve completo con la ventana en su tamaño mínimo.",
+        "Las opciones avanzadas del digipeater conservan su orden y el Registro distingue las retransmisiones."
+      ]
+    },
+    {
+      "version": "2.0.0-rc16",
+      "date": "30/11/2026",
+      "summary": "Digipeater operativo: fill-in o regional, con exclusión de estaciones e interruptor rápido. Apagado de fábrica.",
+      "changes": [
+        "Configuración › Transmisión › Digipeater: modalidad (desactivado, fill-in WIDE1-1 o regional), rutas admitidas, indicativos excluidos, límites y estado.",
+        "Interruptor rápido en el panel de transmisión: se enciende y apaga sin detener el motor; apagarlo cancela lo pendiente.",
+        "Las retransmisiones salen apenas el canal queda sin portadora, con prioridad, caducidad de 5 s y límites propios. Balizas, mensajes e iGate conservan sus tiempos.",
+        "Registro y Actividad distinguen las retransmisiones de las emisiones propias.",
+        "Mapa: las retransmisiones recibidas por un iGate externo se dibujan en rosa, aparte de las emisiones propias.",
+        "Los perfiles siguen siendo utilizables si se vuelve a una versión anterior.",
+        "Esta versión no incluye el filtro inteligente APRS ni el monitor de audio RX de las candidatas 14 y 15."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc13",
+      "date": "29/11/2026",
+      "summary": "Navegación más simple: el engranaje abre Configuración con un solo clic (en evaluación).",
+      "changes": [
+        "El engranaje de la barra superior abre directamente Configuración; se quitaron el menú desplegable de herramientas y el menú Ayuda.",
+        "Manual, Acerca de y Sugerencias están en Configuración › Aplicación; la versión, sus novedades y las actualizaciones, en Configuración › Actualizaciones; exportar el diagnóstico y el diagnóstico avanzado, en Configuración › Diagnóstico.",
+        "Alertas en la campana, Transmisión APRS en el indicador TX, la lista de estaciones en las herramientas del mapa y pantalla completa con F11 o desde esas herramientas.",
+        "Configuración › Diagnóstico ya no repite el botón del Centro de alertas."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc12",
+      "date": "29/11/2026",
+      "summary": "Corrige la recepción por radio al crear o cambiar de perfil, y la lectura de la frecuencia escrita con punto.",
+      "changes": [
+        "Antes de declarar la estación en marcha y en captura se comprueba que el puente de audio y Dire Wolf usen el mismo puerto; una configuración incompatible se informa."
+      ],
+      "fixes": [
+        "Crear, duplicar o cambiar de perfil sin cerrar la aplicación dejaba la radio sin decodificar: la configuración del puente de audio ahora se genera en cada arranque.",
+        "Una frecuencia escrita con punto (144.390) quedaba como 1300 MHz: el punto y la coma valen como separador decimal."
+      ]
+    },
+    {
+      "version": "2.0.0-rc11",
+      "date": "29/11/2026",
+      "summary": "Configuración rediseñada: una sola pantalla con diez categorías (en evaluación).",
+      "changes": [
+        "Todos los ajustes en una sola pantalla de Configuración, cada uno en un único lugar: Estación, Radio y audio, APRS-IS, Transmisión, Comunicaciones, Cartografía y 3D, Datos y respaldos, Aplicación, Actualizaciones y Diagnóstico.",
+        "Solo se muestran los campos pertinentes; los avisos aparecen junto a cada campo y los valores ocultos se conservan.",
+        "Selector de símbolos APRS con pictogramas y las definiciones oficiales (el antiguo «Pasarela (iGate)» era «pasarela HF»).",
+        "El panel Transmisión APRS tiene interruptores rápidos de las dos balizas y del reenvío a radio; las preferencias se editan en Configuración."
+      ],
+      "fixes": [
+        "Guardar el perfil ya no reemplaza el texto ni el retardo de la baliza de Internet por los de la estación.",
+        "Apagar una baliza conserva su intervalo, texto y ruta."
+      ]
+    },
+    {
+      "version": "2.0.0-rc10",
+      "date": "28/11/2026",
+      "summary": "Nubes nuevas en el Visor 3D: volúmenes nativos del motor gráfico, con más relieve (en evaluación).",
+      "changes": [
+        "Las nubes de la meteorología se representan con volúmenes con relieve, sin franjas ni punteado; la presencia y la altura siguen saliendo de los datos del satélite.",
+        "Con meteorología, el recorrido y los enlaces se repasan tenues sobre la imagen para poder seguirlos también bajo las nubes.",
+        "«Aclarar las nubes delante del objeto» transparenta solo la nubosidad que queda delante del objeto seguido."
+      ],
+      "fixes": [
+        "La meteorología ya no se desactiva al saltar de un momento a otro de un recorrido (fallo interno al retirar nubes)."
+      ]
+    },
+    {
+      "version": "2.0.0-rc9",
+      "date": "28/11/2026",
+      "summary": "Corrige la pérdida de calidad gráfica del Visor 3D al activar la meteorología.",
+      "changes": [
+        "«Mantener visibles recorrido, enlaces y modelos» (antes «Aclarar las nubes delante del objeto»): las nubes que quedan delante de un objeto lo velan sin ocultar su forma ni su color.",
+        "Nubes con relieve según la posición del Sol."
+      ],
+      "fixes": [
+        "Con meteorología, trayectorias, enlaces RF, líneas y modelos conservan su definición: ya no se ven pixelados ni dentados, y se mantiene el suavizado completo de la escena.",
+        "Eliminadas las franjas curvas sobre las capas de nubes y el escalonado junto al horizonte.",
+        "El Visor 3D deja de dibujar cuando la ventana está en la bandeja o minimizada, y libera la placa gráfica."
+      ]
+    },
+    {
+      "version": "2.0.0-rc8",
+      "date": "28/11/2026",
+      "summary": "Meteorología regional en tres dimensiones en el Visor 3D, con datos del satélite GOES-East (en evaluación, apagada por defecto).",
+      "changes": [
+        "Nubosidad regional en volumen según la hora que se está viendo, para recorridos guardados y en vivo; reemplaza a la imagen satelital plana.",
+        "Se activa en Capas › Meteorología. Muestra la fuente y la hora de los datos, y distingue lo observado (presencia y altura de las cimas), lo estimado (base y espesor) y lo ilustrativo (forma y textura).",
+        "El terreno rayado indica que no hay datos: no significa cielo despejado.",
+        "Calidad gráfica automática que se reduce y hace una pausa si el equipo no llega, y se reanuda sola.",
+        "Descarga solo la zona y la hora necesarias (unos 10 MB por hora de vuelo) y reutiliza lo guardado, con un límite elegible.",
+        "Límites: solo América, datos desde 2018 publicados con demora; no se representan lluvia ni tormentas."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-rc7",
+      "date": "27/11/2026",
+      "summary": "Navegación única en el Visor 3D, ciclo completo del vuelo de un globo, trayectorias limpias y ventana sin recortes.",
+      "changes": [
+        "Los mismos controles en todas las cámaras: arrastrar gira e inclina (también desde abajo), el botón derecho desplaza, la rueda acerca y el doble clic restablece.",
+        "Globo por fases: en tierra, ascenso con expansión estimada, estallido estimado, apertura del paracaídas, descenso y en tierra; sigue visible a cualquier distancia.",
+        "Movimiento suavizado entre observaciones, que se puede desactivar; el móvil va siempre sobre su trayectoria.",
+        "Trayectorias sin contornos oscuros.",
+        "Viento estimado por la deriva del globo, atmósfera estándar y nubes reales vistas por satélite (opcional)."
+      ],
+      "fixes": [
+        "La barra superior ya no queda cortada con la ventana maximizada ni deja una franja al restaurarla.",
+        "El paracaídas ya no aparece desplegado antes del estallido y el globo no sigue dibujado después de aterrizar."
+      ]
+    },
+    {
+      "version": "2.0.0-rc6",
+      "date": "27/11/2026",
+      "summary": "Refinamiento visual del Visor 3D y correcciones de la revisión de la candidata 5.",
+      "changes": [
+        "Seguimiento en tres cuartos, posterior elevado, lateral y orbital, con transiciones suaves.",
+        "Modelos mejor iluminados, apoyados sobre el terreno con sombra de contacto y con tamaño propio de cada tipo.",
+        "Globo con envoltura de látex en ascenso; el paracaídas desplegado se dibuja solo en el descenso.",
+        "Rótulos grafito que no se superponen; trayecto y puntos más finos, que ya no cruzan el cuerpo del móvil.",
+        "Marcador discreto para objetos sin tipo identificado.",
+        "La ventana recuerda su posición y tamaño."
+      ],
+      "fixes": [
+        "La ventana vuelve a moverse arrastrando la barra superior, se maximiza con doble clic y se redimensiona también desde el borde superior.",
+        "La leyenda del Visor 3D ya no se superpone con las atribuciones cartográficas."
+      ]
+    },
+    {
+      "version": "2.0.0-rc5",
+      "date": "26/11/2026",
+      "summary": "Candidata consolidada del Encargo 05: mapa corregido, modelos 3D realistas, sistema visual común e identidad 2.0.",
+      "changes": [
+        "El producto se llama APRS Station 2.0 en la ventana, los accesos directos, el menú Inicio, la bandeja, el instalador y Aplicaciones de Windows.",
+        "Mapa: iconos refinados, enlaces de radio curvos y animados, ondas al transmitir y etiquetas sin superposiciones.",
+        "Visor 3D: modelos realistas de vehículos, aeronaves, embarcación, locomotora y peatón, y globo completo con paracaídas y carga útil.",
+        "Ventanas con el mismo estilo: ficha del QSO, confirmación y clave de QRZ, avisos y notificación de mensaje nuevo.",
+        "Nueva ventana Ayuda › Novedades y versiones escritas en lenguaje claro."
+      ],
+      "fixes": [
+        "Al acercar la cámara de seguimiento el móvil ya no se sale del cuadro, ni lo tapa el punto de posición.",
+        "Los modelos 3D se ven también de noche.",
+        "El aterrizaje estimado y la última posición en el mismo lugar ya no se pisan.",
+        "El actualizador distingue versión nueva, misma versión y versión instalada más nueva que la publicada.",
+        "El instalador y el actualizador no instalan una versión anterior sobre una más nueva.",
+        "Los enlaces de radio ya no desaparecen a los 60 segundos.",
+        "Se quitó un recuadro vacío en la esquina inferior izquierda del mapa."
+      ]
+    },
+    {
+      "version": "2.0.0-rc4",
+      "date": "26/11/2026",
+      "summary": "Mapa 2D estable y arranque corregido.",
+      "changes": [
+        "Marcadores persistentes, pictogramas propios y etiquetas compactas en el mapa."
+      ],
+      "fixes": [
+        "Los iconos ya no parpadean.",
+        "El motor vuelve a iniciar cuando la aplicación arranca minimizada.",
+        "El mapa se recupera si Windows interrumpe su creación y muestra una sola atribución cartográfica."
+      ]
+    },
+    {
+      "version": "2.0.0-rc2",
+      "date": "26/11/2026",
+      "summary": "Cartografía satelital con su cuenta de Cesium Ion.",
+      "changes": [
+        "Retoques de formularios, mensajes y Registro."
+      ],
+      "fixes": [
+        "Ya se puede guardar el token de Cesium Ion."
+      ]
+    },
+    {
+      "version": "2.0.0-rc1",
+      "date": "25/11/2026",
+      "summary": "Primera candidata a la 2.0.",
+      "changes": [
+        "Mapa principal sobre CesiumJS y modelos 3D por símbolo (provisionales).",
+        "Retención del historial, gestión de respaldos, cobertura geográfica y diagnóstico avanzado.",
+        "Boletines, baja de grupos CQSRVR y registro del digipeater."
+      ],
+      "fixes": []
+    },
+    {
+      "version": "2.0.0-alpha8",
+      "date": "25/11/2026",
+      "summary": "Nueva interfaz 2.0: espacios Mapa, Registro, Comunicaciones y Visor 3D.",
+      "changes": [
+        "Barra única y mapa a pantalla completa.",
+        "Registro integral, Comunicaciones con Libro de guardia y Visor 3D rediseñado."
+      ],
+      "fixes": []
+    }
+  ]
+}

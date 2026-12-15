@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(AprsTargetFramework)</TargetFramework>
+    <RootNamespace>AprsStation.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Fuente unica del historial de cambios: la muestra la aplicacion y la comprueba build\make-dist.ps1. -->
+    <EmbeddedResource Include="Release\novedades.json" LogicalName="novedades.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Lectura de los datos satelitales de la meteorologia (MIT, sin dependencias; ver lib\purehdf\README.md). -->
+    <Reference Include="PureHDF"><HintPath>..\..\lib\purehdf\PureHDF.dll</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="AprsStation.Core.Tests" />
+  </ItemGroup>
+</Project>

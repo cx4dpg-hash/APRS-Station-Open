@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>$(AprsTargetFramework)</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>AprsStation.AudioSetup</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AprsStation.Core\AprsStation.Core.csproj" />
+    <!-- NAudio.Asio 2.2.1 (MIT): los mismos binarios fijados del puente de produccion, ya usados por el piloto P1. Sin dependencias nuevas. -->
+    <Reference Include="NAudio.Asio"><HintPath>..\..\lib\naudio\NAudio.Asio.dll</HintPath></Reference>
+    <Reference Include="NAudio.Core"><HintPath>..\..\lib\naudio\NAudio.Core.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

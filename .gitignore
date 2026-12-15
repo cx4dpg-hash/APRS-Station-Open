@@ -1,0 +1,80 @@
+# Generated build output and local tooling
+**/bin/
+**/obj/
+.vs/
+.vscode/
+*.user
+/.dotnet/
+/.dotnet-home/
+/.nuget/
+/.cache/
+/.tmp/
+/dist/
+/state/
+/runtime/
+/wav/
+# User configuration, secrets, operational data and recordings
+/config/
+/profiles/
+**/secrets/
+**/generated/
+**/logs/
+**/tilecache/
+**/backup*/
+.env
+.env.*
+*.dpapi
+*.secret
+*.key
+*.pem
+*.pfx
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.bak
+*.tmp
+*.raw
+*.pcm
+*.wav
+*.zip
+*.7z
+*.exe
+*.dll
+!lib/naudio/NAudio.Asio.dll
+!lib/naudio/NAudio.Core.dll
+!vendor/direwolf/direwolf.exe
+!vendor/direwolf/gen_packets.exe
+!vendor/direwolf/atest.exe
+
+# Datos personales / perfiles reales (los ficticios van en samples/)
+/profiles/
+/config/
+!samples/
+
+# SDK .NET 10 local y su HOME (no versionar)
+.dotnet/
+.dotnet-home/
+
+# NAudio.Asio/Core (MIT) copiados del feed fijado de produccion, solo lectura; necesarios para el piloto ASIO
+!lib/naudio/*.dll
+
+# Versiones candidatas compiladas
+dist/
+
+# Dire Wolf de Windows x64 (GPL v2, ejecutado como programa aparte): se versiona para que la distribucion sea reproducible
+!vendor/direwolf/*.exe
+
+# Token de Cesium Ion del visor 3D (nunca versionar)
+cesium-ion.token
+*.token
+!lib/webview2/*.dll
+!lib/purehdf/*.dll
+
+# Archivos preparados para publicar en Firebase Hosting (instalador y manifiesto; se regeneran)
+tools/actualizaciones/hosting/
+tools/actualizaciones/archivo/
+.firebase/
+
+# Registros originales de vuelos: datos del propietario, fuera de Git (no borrar)
+/datos-originales/
